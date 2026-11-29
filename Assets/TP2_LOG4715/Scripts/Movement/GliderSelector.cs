@@ -7,33 +7,78 @@ public class GliderSelector : MonoBehaviour
 {
    [SerializeField] private PlatformerCharacter2D _character;
 
-    [SerializeField] private List<Image> _images;
-    [SerializeField] private List<GliderSelectorButton> _buttons;
+    [SerializeField] private List<Image> _uiIndicators;
+    [SerializeField] private List<GameObject> _gliderObjects;
+    [SerializeField] private List<Sprite> _gliderSprites;
 
     [SerializeField] private int _selectedIndex = 0;
     [SerializeField] private GameObject _selector;
 
+    private Dictionary<int, (Sprite sprite, int prev, int next)> availableGliders = new();
 
-    public void Awake() {
-        foreach(GliderSelectorButton button in _buttons) {
-            button.Init();
-        }   
+
+    public void GainGlider(int index, int prev, int next)
+    {
+        availableGliders.Add(index, (_gliderSprites[index], prev, next));
+        SetActiveGlider(index);
     }
 
-    public void SetActiveGlider(GameObject glider, Sprite sprite ) {
-        _character.SwitchGlider(glider);
-        _images[0].sprite = _buttons[(_selectedIndex-1 + _buttons.Count) % _buttons.Count].sprite;
-        _images[1].sprite = _buttons[_selectedIndex].sprite; ;
-        _images[2].sprite = _buttons[(_selectedIndex+1)%_buttons.Count].sprite; ;
+    public void SetActiveGlider(int gliderIndex) {
+        if (!availableGliders.ContainsKey(gliderIndex))
+        {
+            Debug.LogError("Error, glider did not exist");
+            return;
+        }
+        _selectedIndex = gliderIndex;
+        GameObject glider = _gliderObjects[gliderIndex];
+        _character.SwitchGlider(glider.GetComponent<AbsGlider>());
+        _uiIndicators[1].sprite = availableGliders[gliderIndex].sprite;
+        if (availableGliders.Count > 1)
+        {
+            if (availableGliders.ContainsKey(availableGliders[gliderIndex].next))
+            {
+                _uiIndicators[2].sprite = availableGliders[availableGliders[gliderIndex].next].sprite;
+            }
+            else
+            {
+                _uiIndicators[2].sprite = availableGliders[availableGliders[gliderIndex].prev].sprite;
+            }
+        }
+        if (availableGliders.Count > 2)
+        {
+            _uiIndicators[0].sprite = availableGliders[availableGliders[gliderIndex].prev].sprite;
+        }
     }
 
-    public void SetIndex(GliderSelectorButton button) {
-        _selectedIndex = _buttons.IndexOf(button);
-    }
-
-    public void SwitchToNextGlider(int direction = 1) {
-        _selectedIndex = (_selectedIndex + direction + _buttons.Count) % _buttons.Count;
-        _buttons[_selectedIndex].SetGlider();
+    public void SwitchToNextGlider(float direction = 1) {
+        int nextGliderIndex = 0;
+        if (availableGliders.Count <= 0)
+        {
+            return;
+        }
+        if (direction > 0)
+        {
+            if (availableGliders.ContainsKey(availableGliders[_selectedIndex].next))
+            {
+                nextGliderIndex = availableGliders[_selectedIndex].next;
+            }
+            else
+            {
+                nextGliderIndex = availableGliders[_selectedIndex].prev;
+            }
+        }
+        else
+        {
+            if (availableGliders.ContainsKey(availableGliders[_selectedIndex].prev))
+            {
+                nextGliderIndex = availableGliders[_selectedIndex].prev;
+            }
+            else
+            {
+                nextGliderIndex = availableGliders[_selectedIndex].next;
+            }
+        }
+        SetActiveGlider(nextGliderIndex);
     }
 
     public void OnGlideSwitchMenu(InputAction.CallbackContext input)
@@ -59,7 +104,12 @@ public class GliderSelector : MonoBehaviour
     public void OnNumberedGlideSwitch(InputAction.CallbackContext input) {
         if (input.performed) {
             _selectedIndex = (int)input.ReadValue<float>();
-            _buttons[_selectedIndex].SetGlider();
+            SetActiveGlider(_selectedIndex);
         }
+    }
+
+    public AbsGlider GetCurrentGlider()
+    {
+        return _gliderObjects[_selectedIndex].GetComponent<AbsGlider>();
     }
 }

@@ -68,7 +68,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2ebba37512a952468854589b051a17f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::Glider
-  isEnabled: 0
   isGliding: 0
   jumpForceMultiplier: 1
   stabilisationSpeed: 2
@@ -85,6 +84,7 @@ GameObject:
   - component: {fileID: 1938802282101768463}
   - component: {fileID: 5038701199636794146}
   - component: {fileID: 2850292351304516813}
+  - component: {fileID: 5375566150306613349}
   m_Layer: 9
   m_Name: HandGlider
   m_TagString: Player
@@ -146,10 +146,10 @@ BoxCollider2D:
   m_Offset: {x: 1.1192937, y: -2.2556386}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4, y: 2.6666667}
+    newSize: {x: 4, y: 2.6666667}
+    adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
@@ -189,7 +189,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8747fb33c4a3a42a2abfd6b81d880d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  isEnabled: 1
   isGliding: 1
   jumpForceMultiplier: 0.85
   stabilisationSpeed: 2
@@ -202,6 +201,65 @@ MonoBehaviour:
   m_WallGrabRegenCooldownTime: 100
   _handAnim: {fileID: 5038701199636794146}
   _collider: {fileID: 1938802282101768463}
+--- !u!212 &5375566150306613349
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342941862598757617}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: be9935888375b6e4db2ca37d266df329, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 4, y: 2.6666667}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &2221089174290737271
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,6 +427,7 @@ Transform:
   m_LocalScale: {x: 1, y: 0.9999985, z: 0.56448287}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 1191690748988650815}
   - {fileID: 319878577387803117}
   - {fileID: 9104470211097723552}
   - {fileID: 3285952988822943466}
@@ -424,9 +483,9 @@ MonoBehaviour:
   m_Deceleration: 100
   m_AirDeceleration: 20
   m_Acceleration: 100
-  m_Glider: {fileID: 322722712739861022}
   m_FacingRight: 1
   m_IsMoveDisabled: 0
+  _noGlider: {fileID: 483065675546858440}
 --- !u!61 &848561660286845479
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -792,14 +851,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _character: {fileID: 2666592849794100463}
-  _images:
+  _uiIndicators:
   - {fileID: 1865693743717851828}
   - {fileID: 2612422946790319566}
   - {fileID: 6418547875611119342}
-  _buttons:
-  - {fileID: 5317896591194585787}
-  - {fileID: 7785853407517854591}
-  - {fileID: 1892206591473804548}
+  _gliderObjects:
+  - {fileID: 322722712739861022}
+  - {fileID: 6092248053806866988}
+  - {fileID: 1342941862598757617}
+  _gliderSprites:
+  - {fileID: 21300000, guid: 28c63c0135f4bef44878d2152eb83ac7, type: 3}
+  - {fileID: 21300000, guid: ed6943981c9689a48a363ebaab5ac794, type: 3}
+  - {fileID: 21300000, guid: 7574ecb1461f08f46ac5518a8e0fc1f1, type: 3}
   _selectedIndex: 0
   _selector: {fileID: 2221089174290737271}
 --- !u!114 &5701016271366000706
@@ -970,7 +1033,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ed6943981c9689a48a363ebaab5ac794, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -980,6 +1043,97 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &4128478460294182773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4551250938254684263}
+  - component: {fileID: 78628693282804521}
+  m_Layer: 0
+  m_Name: TestHand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4551250938254684263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4128478460294182773}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.22, y: -2.11, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1191690748988650815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &78628693282804521
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4128478460294182773}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1759404763
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 2886713d43da5554a90880457f89474e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &4287024995664670009
 GameObject:
   m_ObjectHideFlags: 0
@@ -1134,7 +1288,6 @@ GameObject:
   - component: {fileID: 2488478485597964286}
   - component: {fileID: 1033246080932216773}
   - component: {fileID: 8621045736634341718}
-  - component: {fileID: 7785853407517854591}
   - component: {fileID: 1402308179990520333}
   m_Layer: 5
   m_Name: JumpGliderButton
@@ -1217,32 +1370,18 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 7785853407517854591}
-          m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-          m_MethodName: SetGlider
-          m_Mode: 1
+        - m_Target: {fileID: 4985639543545576845}
+          m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+          m_MethodName: SetActiveGlider
+          m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
+            m_IntArgument: 1
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &7785853407517854591
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4463614094760638753}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ee3ceb6a0ea0b64ea0eb68603674acb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::GliderSelectorButton
-  _selector: {fileID: 4985639543545576845}
-  _glider: {fileID: 6092248053806866988}
 --- !u!114 &1402308179990520333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1287,14 +1426,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7785853407517854591}
-        m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-        m_MethodName: SetGlider
-        m_Mode: 1
+      - m_Target: {fileID: 4985639543545576845}
+        m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+        m_MethodName: SetActiveGlider
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1678,6 +1817,103 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &5971567768911593546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1191690748988650815}
+  - component: {fileID: 3983501281447873660}
+  - component: {fileID: 483065675546858440}
+  m_Layer: 9
+  m_Name: NoGlider
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1191690748988650815
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5971567768911593546}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.4, y: 2.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4380346088300048397}
+  - {fileID: 4551250938254684263}
+  m_Father: {fileID: 4787266529027892865}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &3983501281447873660
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5971567768911593546}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 6200000, guid: 18cb7064949d6f04d9d75f5ba9d9f051, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 1.1192937, y: -2.2556386}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5914125, y: 0.89556706}
+  m_EdgeRadius: 0
+--- !u!114 &483065675546858440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5971567768911593546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6cd7655b30d4b0479b5274b25b1013b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoGlider
+  isGliding: 0
+  jumpForceMultiplier: 1
+  stabilisationSpeed: 2
+  _gliderMaxDescentSpeed: 100
 --- !u!1 &6092248053806866988
 GameObject:
   m_ObjectHideFlags: 0
@@ -1746,7 +1982,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952d332258459f84a9e50eb6367c5d36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp-firstpass::JumpGlider
-  isEnabled: 0
   isGliding: 0
   jumpForceMultiplier: 1.15
   stabilisationSpeed: 2
@@ -1765,7 +2000,6 @@ GameObject:
   - component: {fileID: 4066702499372328022}
   - component: {fileID: 1486791437241943963}
   - component: {fileID: 678942740600071932}
-  - component: {fileID: 5317896591194585787}
   m_Layer: 5
   m_Name: NormalGliderButton
   m_TagString: Untagged
@@ -1874,10 +2108,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5317896591194585787}
-        m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-        m_MethodName: SetGlider
-        m_Mode: 1
+      - m_Target: {fileID: 4985639543545576845}
+        m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+        m_MethodName: SetActiveGlider
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1903,10 +2137,10 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 5317896591194585787}
-          m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-          m_MethodName: SetGlider
-          m_Mode: 1
+        - m_Target: {fileID: 4985639543545576845}
+          m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+          m_MethodName: SetActiveGlider
+          m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1915,20 +2149,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &5317896591194585787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6341375884902812412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ee3ceb6a0ea0b64ea0eb68603674acb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::GliderSelectorButton
-  _selector: {fileID: 4985639543545576845}
-  _glider: {fileID: 322722712739861022}
 --- !u!1 &6380755014822577362
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,6 +2335,97 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &6697821891636524552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4380346088300048397}
+  - component: {fileID: 7916566760311030787}
+  m_Layer: 0
+  m_Name: Glailledeur_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4380346088300048397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6697821891636524552}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1191690748988650815}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &7916566760311030787
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6697821891636524552}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1759404763
+  m_SortingLayer: 4
+  m_SortingOrder: 4
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 7574ecb1461f08f46ac5518a8e0fc1f1, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.45, y: 1.95}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &6877863683772591256
 GameObject:
   m_ObjectHideFlags: 0
@@ -2218,7 +2529,6 @@ GameObject:
   - component: {fileID: 3390180009609361028}
   - component: {fileID: 2612554972840955175}
   - component: {fileID: 2678081243583477700}
-  - component: {fileID: 1892206591473804548}
   - component: {fileID: 7533279269771054231}
   m_Layer: 5
   m_Name: HandGliderButton
@@ -2301,32 +2611,18 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1892206591473804548}
-          m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-          m_MethodName: SetGlider
-          m_Mode: 1
+        - m_Target: {fileID: 4985639543545576845}
+          m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+          m_MethodName: SetActiveGlider
+          m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
+            m_IntArgument: 2
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1892206591473804548
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6907017883084922602}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ee3ceb6a0ea0b64ea0eb68603674acb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp-firstpass::GliderSelectorButton
-  _selector: {fileID: 4985639543545576845}
-  _glider: {fileID: 1342941862598757617}
 --- !u!114 &7533279269771054231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2371,14 +2667,14 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1892206591473804548}
-        m_TargetAssemblyTypeName: GliderSelectorButton, Assembly-CSharp-firstpass
-        m_MethodName: SetGlider
-        m_Mode: 1
+      - m_Target: {fileID: 4985639543545576845}
+        m_TargetAssemblyTypeName: GliderSelector, Assembly-CSharp
+        m_MethodName: SetActiveGlider
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2448,7 +2744,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 28c63c0135f4bef44878d2152eb83ac7, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2614,7 +2910,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7574ecb1461f08f46ac5518a8e0fc1f1, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

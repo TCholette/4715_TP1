@@ -2,9 +2,7 @@ public class Glider : AbsGlider
 {
     public override void FixedUpdateStrategy() {
         ResetJumps();
-        if (isEnabled) {
-            TryGlide();
-        }
+        TryGlide();
     }
 
     public override void JumpStrategy() {
@@ -16,7 +14,6 @@ public class Glider : AbsGlider
     }
 
     public override bool PerformAirDirectionCheckStrategy() {
-        if (!isEnabled) return true;
         return !isGliding;
     }
 }

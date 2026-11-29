@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HardCodeTeleporter : MonoBehaviour
+public class TVZone : MonoBehaviour
 {
     [SerializeField] private TelevisionText televisionText;
     [SerializeField] private List<string> baseTexts;

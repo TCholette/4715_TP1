@@ -14,7 +14,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] public float m_AirDeceleration;
     [SerializeField] public float m_Acceleration;
 
-    [SerializeField] private GameObject m_Glider;
+    private bool _hasGlider;
     private bool m_Grounded;
     private Rigidbody2D m_Rigidbody2D;
     public Rigidbody2D Rigidbody { get { return m_Rigidbody2D; } }
@@ -27,12 +27,13 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     [HideInInspector] public bool m_IsMoveDisabled = false;
 
+    [SerializeField] private NoGlider _noGlider;
     private AbsGlider _gliderMechanic;
 
     private void Awake()
     {
         m_Rigidbody2D = GetComponent<Rigidbody2D>();
-        _gliderMechanic = m_Glider.GetComponent<AbsGlider>();
+        _gliderMechanic = _noGlider;
         _gliderMechanic.Init(this);
     }
 
@@ -137,7 +138,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         {
             if (m_Grounded)
             {
-                float gliderMult = _gliderMechanic.isEnabled ? _gliderMechanic.jumpForceMultiplier : 1f;
+                float gliderMult = _gliderMechanic.jumpForceMultiplier;
                 m_Rigidbody2D.linearVelocityY = m_JumpForce * gliderMult;
             }
         }
@@ -166,30 +167,31 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     private void OpenGlider()
     {
-        AbsGlider gliderMechanic = m_Glider.GetComponent<AbsGlider>();
-        if (_gliderMechanic != gliderMechanic)
+        
+        if (!_hasGlider)
         {
-            if (_gliderMechanic != null) _gliderMechanic.isEnabled = false;
-            _gliderMechanic = gliderMechanic;
-            _gliderMechanic.Init(this);
+            Debug.LogWarning("No glider unlocked yet");
+            return;
         }
-        m_Glider.SetActive(true);
+
+        _gliderMechanic = GetComponent<GliderSelector>().GetCurrentGlider();
+        
+        _gliderMechanic.gameObject.SetActive(true);
         _gliderMechanic.isGliding = true;
-        _gliderMechanic.isEnabled = true;
     }
 
     private void CloseGlider()
     {
-        m_Glider.SetActive(false);
+        _gliderMechanic.gameObject.SetActive(false);
         _gliderMechanic.isGliding = false;
-        _gliderMechanic.isEnabled = false;
+        _gliderMechanic = _noGlider;
     }
 
     public void OnGlide(InputAction.CallbackContext input)
     {
         if (input.performed)
         {
-            if (!m_Glider.activeSelf)
+            if (!_gliderMechanic.gameObject.activeSelf)
             {
                 OpenGlider();
             }
@@ -200,11 +202,13 @@ public class PlatformerCharacter2D : MonoBehaviour
         }
     }
 
-    public void SwitchGlider(GameObject glider)
+    public void SwitchGlider(AbsGlider gliderMechanic)
     {
-        bool wasActive = m_Glider.activeSelf;
-        m_Glider.SetActive(false);
-        m_Glider = glider;
+        gliderMechanic.Init(this);
+        _hasGlider = true;
+        bool wasActive = _gliderMechanic.gameObject.activeSelf;
+        _gliderMechanic.gameObject.SetActive(false);
+        _gliderMechanic = gliderMechanic;
         if (wasActive) OpenGlider();
     }
 }
