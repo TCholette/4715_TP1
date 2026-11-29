@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{08c2123f-082d-4691-8378-5ec8af184a64}">
+		<property name="name">
+			<value>stage</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1e0b03b3-ed8b-48d1-a6d7-6c65f2849d41}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{bef01c2e-945d-4d8f-bef4-d69d3147d6e0}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{bef01c2e-945d-4d8f-bef4-d69d3147d6e0}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>6</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Start</value>
+			<value>RoboGlider</value>
+			<value>JumpGlider</value>
+			<value>Factory</value>
+			<value>ToSewers</value>
+			<value>Sewers</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
