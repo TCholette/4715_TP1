@@ -22,6 +22,7 @@ public class Rubberband : MonoBehaviour
     {
         if (col.gameObject.layer == LayerMask.NameToLayer("rubberband"))
         {
+            JumpGlider.JumpCount = 0;
             if (_isJumping)
             {
                 if (stretchRoutine != null)

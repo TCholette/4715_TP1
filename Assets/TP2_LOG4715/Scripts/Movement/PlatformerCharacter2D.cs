@@ -49,6 +49,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     {
         if (collision.otherCollider == m_feetCollider && collision.gameObject.CompareTag("Ground"))
         {
+            JumpGlider.JumpCount = 0;
             m_Grounded = true;
         }
     }
@@ -73,6 +74,16 @@ public class PlatformerCharacter2D : MonoBehaviour
         Move(m_MoveDirection);
         Jump();
     }
+
+    public void RunDeathAnim()
+    {
+        sphereAnim.SetTrigger("die");
+    }
+    public void RunRespawnAnim()
+    {
+        sphereAnim.SetTrigger("respawn");
+    }
+
 
     public bool IsGrounded
     {
@@ -170,7 +181,6 @@ public class PlatformerCharacter2D : MonoBehaviour
         
         if (!_hasGlider)
         {
-            Debug.LogWarning("No glider unlocked yet");
             return;
         }
 

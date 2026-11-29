@@ -1,7 +1,6 @@
 public class Glider : AbsGlider
 {
     public override void FixedUpdateStrategy() {
-        ResetJumps();
         TryGlide();
     }
 

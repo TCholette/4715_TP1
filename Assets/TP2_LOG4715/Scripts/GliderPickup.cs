@@ -8,7 +8,10 @@ public class GliderPickup : MonoBehaviour
     [SerializeField] private int _next;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        _selector.GainGlider(_index, _prev, _next);
-        Destroy(this.gameObject);
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            _selector.GainGlider(_index, _prev, _next);
+            Destroy(this.gameObject);
+        }
     }
 }

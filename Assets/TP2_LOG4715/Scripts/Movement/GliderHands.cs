@@ -26,7 +26,6 @@ public class GliderHands : AbsGlider
 
 
     public override void FixedUpdateStrategy() {
-        ResetJumps();
         if (_character.IsGrounded)
         {
             _character.m_IsMoveDisabled = false;
@@ -45,7 +44,9 @@ public class GliderHands : AbsGlider
 
     public void OnCollisionEnter2D(Collision2D collision) {
         _isTryingGrab = true;
-        if (collision.gameObject.CompareTag("Ground")) {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            JumpGlider.JumpCount = 0;
             float wallPosition = (collision.GetContact(0).point.x - transform.position.x);
             _wallDirection = wallPosition / Mathf.Abs(wallPosition);
             if (canWallGrab || _wallDirection != _lastWallDirection) _wallTime = 0;
