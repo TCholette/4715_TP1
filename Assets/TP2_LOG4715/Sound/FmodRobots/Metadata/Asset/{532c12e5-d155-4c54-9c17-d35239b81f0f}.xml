@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{532c12e5-d155-4c54-9c17-d35239b81f0f}">
+		<property name="assetPath">
+			<value>Robot/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{29012d7e-a58d-46ed-8961-b1701f73c4b6}</destination>
+		</relationship>
+	</object>
+</objects>

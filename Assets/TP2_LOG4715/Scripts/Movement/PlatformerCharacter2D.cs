@@ -1,3 +1,4 @@
+using FMODUnity;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,8 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] public float m_Deceleration;
     [SerializeField] public float m_AirDeceleration;
     [SerializeField] public float m_Acceleration;
+
+    [SerializeField] private StudioEventEmitter _moveSound;
 
     private bool _hasGlider;
     private bool m_Grounded;
@@ -35,6 +38,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         m_Rigidbody2D = GetComponent<Rigidbody2D>();
         _gliderMechanic = _noGlider;
         _gliderMechanic.Init(this);
+        _moveSound.Preload = true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -78,6 +82,8 @@ public class PlatformerCharacter2D : MonoBehaviour
     public void RunDeathAnim()
     {
         sphereAnim.SetTrigger("die");
+        _moveSound.Stop();
+        PlayDieSound();
     }
     public void RunRespawnAnim()
     {
@@ -98,6 +104,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     {
         if (m_IsMoveDisabled)
         {
+            _moveSound.Stop();
             return;
         }
 
@@ -105,6 +112,7 @@ public class PlatformerCharacter2D : MonoBehaviour
 
         if (direction != 0)
         {
+            if(!_moveSound.IsPlaying()) _moveSound.Play();
             sphereAnim.SetBool("isWalking", true);
             if (m_Grounded)
             {
@@ -124,6 +132,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         }
         else if (direction == 0 && !m_Grounded && _gliderMechanic.PerformAirDirectionCheckStrategy())
         {
+            _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
             m_Rigidbody2D.linearVelocityX *= (float)Math.Exp(-m_AirDeceleration * Time.deltaTime);
 
@@ -134,6 +143,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         }
         else if (direction == 0 && m_Grounded)
         {
+            _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
             m_Rigidbody2D.linearVelocityX *= (float)Math.Exp(-m_Deceleration * Time.deltaTime);
 
@@ -149,6 +159,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         {
             if (m_Grounded)
             {
+                PlayJumpSound();
                 float gliderMult = _gliderMechanic.jumpForceMultiplier;
                 m_Rigidbody2D.linearVelocityY = m_JumpForce * gliderMult;
             }
@@ -176,6 +187,34 @@ public class PlatformerCharacter2D : MonoBehaviour
         transform.localScale = theScale;
     }
 
+    private void PlayJumpSound() {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Jump");
+        sound.Play();
+        Destroy(sound);
+    }
+
+    private void PlayEnableSound() {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Enable");
+        sound.Play();
+        Destroy(sound);
+    }
+
+    private void PlayDisableSound() {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Disable");
+        sound.Play();
+        Destroy(sound);
+    }
+
+    private void PlayDieSound() {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Die");
+        sound.Play();
+        Destroy(sound);
+    }
+
     private void OpenGlider()
     {
         
@@ -188,6 +227,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         
         _gliderMechanic.gameObject.SetActive(true);
         _gliderMechanic.isGliding = true;
+        PlayEnableSound();
     }
 
     private void CloseGlider()
@@ -195,6 +235,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         _gliderMechanic.gameObject.SetActive(false);
         _gliderMechanic.isGliding = false;
         _gliderMechanic = _noGlider;
+        PlayDisableSound();
     }
 
     public void OnGlide(InputAction.CallbackContext input)
