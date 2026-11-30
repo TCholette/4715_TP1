@@ -2,7 +2,7 @@
 - Project name: LOG4715_TP1
 - Unity version: Unity 6000.3.23f1
 - Active game object:
-  - Name: JumpGlider
-  - Tag: Untagged
+  - Name: Robot
+  - Tag: Ground
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
