@@ -4314,6 +4314,14 @@ PrefabInstance:
       propertyPath: m_Glider
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2666592849794100463, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+      propertyPath: _moveSound
+      value: 
+      objectReference: {fileID: 905685512}
+    - target: {fileID: 2666592849794100463, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+      propertyPath: _allPurposeSound
+      value: 
+      objectReference: {fileID: 905685521}
     - target: {fileID: 2827239048906252384, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
       propertyPath: m_Name
       value: CirclePlayerCharacter (1)
@@ -4377,8 +4385,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4787266529027892865, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1461002636}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2827239048906252384, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 905685512}
+    - targetCorrespondingSourceObject: {fileID: 2827239048906252384, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 905685521}
   m_SourcePrefab: {fileID: 100100000, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+--- !u!1 &362545506 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2827239048906252384, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
+  m_PrefabInstance: {fileID: 362545504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &371288031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14669,7 +14688,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.4
+  m_fontSize: 33.9
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -15561,12 +15580,74 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4985639543545576845, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
   m_PrefabInstance: {fileID: 362545504}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 362545506}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5c3c2c43437951b40b6a950c104627f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &905685512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362545506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1188351472
+      Data2: 1208381323
+      Data3: 970299305
+      Data4: -2009494702
+    Path: event:/Robot/Move
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &905685521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362545506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1705943027
+      Data2: 1174614580
+      Data3: -1737830994
+      Data4: 815936615
+    Path: event:/Robot/Jump
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &906746646
 GameObject:
   m_ObjectHideFlags: 0
@@ -16224,7 +16305,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.4
+  m_fontSize: 33.9
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -51189,7 +51270,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.75, y: 2.25}
+  m_Offset: {x: -0.75, y: 1.72}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -51199,7 +51280,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5.5, y: 5.5}
+  m_Size: {x: 11.75, y: 7.08}
   m_EdgeRadius: 0
 --- !u!114 &1336480745
 MonoBehaviour:
@@ -608500,16 +608581,6 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: 81, y: 38, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 17
-      m_TileSpriteIndex: 17
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 65535
-      dummyAlignment: 0
-      m_AllTileFlags: 1073741825
   - first: {x: 82, y: 38, z: 0}
     second:
       serializedVersion: 2
@@ -1038336,7 +1038407,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: ce75fc1819794bd4ea316d8bfd9c0326, type: 2}
   - m_RefCount: 19509
     m_Data: {fileID: 11400000, guid: aeb97824cba9230428f7e26b442ad485, type: 2}
-  - m_RefCount: 19520
+  - m_RefCount: 19519
     m_Data: {fileID: 11400000, guid: 89b3fd0f790ac2a4eaf724b18267e828, type: 2}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -1038397,7 +1038468,7 @@ Tilemap:
     m_Data: {fileID: -6695950386315148514, guid: 70b864728cb660344a6068abb41691f0, type: 3}
   - m_RefCount: 19509
     m_Data: {fileID: 1361847, guid: 70b864728cb660344a6068abb41691f0, type: 3}
-  - m_RefCount: 19520
+  - m_RefCount: 19519
     m_Data: {fileID: 1243080500, guid: 70b864728cb660344a6068abb41691f0, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -1038424,7 +1038495,7 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileMatrixArray:
-  - m_RefCount: 77796
+  - m_RefCount: 77795
     m_Data:
       e00: 1
       e01: 0
@@ -1038443,7 +1038514,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 77796
+  - m_RefCount: 77795
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
