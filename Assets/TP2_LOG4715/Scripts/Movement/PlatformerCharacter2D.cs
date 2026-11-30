@@ -112,15 +112,16 @@ public class PlatformerCharacter2D : MonoBehaviour
 
         if (direction != 0)
         {
-            if(!_moveSound.IsPlaying()) _moveSound.Play();
             sphereAnim.SetBool("isWalking", true);
             if (m_Grounded)
             {
+                if (!_moveSound.IsPlaying()) _moveSound.Play();
                 float targetVelocityX = direction * m_MaxSpeed;
                 m_Rigidbody2D.linearVelocityX = Mathf.MoveTowards(m_Rigidbody2D.linearVelocityX, targetVelocityX, m_Acceleration * Time.deltaTime);
             }
             else
             {
+                _moveSound.Stop();
                 float targetVelocityX = direction * m_MaxSpeed;
                 m_Rigidbody2D.linearVelocityX = Mathf.MoveTowards(m_Rigidbody2D.linearVelocityX, targetVelocityX, m_Acceleration * Time.deltaTime);
             }
