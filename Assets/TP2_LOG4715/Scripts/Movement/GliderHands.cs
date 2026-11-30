@@ -96,7 +96,7 @@ public class GliderHands : AbsGlider
     }
 
 
-    public override void JumpStrategy() {
+    public override void JumpStrategy(bool isGrounded) {
         if (_wallDirection != 0) {
             if (inputDisableRoutine != null) {
                 _character.StopCoroutine(inputDisableRoutine);

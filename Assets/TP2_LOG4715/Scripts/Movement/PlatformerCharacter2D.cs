@@ -160,7 +160,7 @@ public class PlatformerCharacter2D : MonoBehaviour
         if (input.performed)
         {
             m_IsJumping = true;
-           _gliderMechanic.JumpStrategy();
+           _gliderMechanic.JumpStrategy(IsGrounded);
         }
         else if (input.canceled)
         {
@@ -216,9 +216,11 @@ public class PlatformerCharacter2D : MonoBehaviour
     {
         gliderMechanic.Init(this);
         _hasGlider = true;
-        bool wasActive = _gliderMechanic.gameObject.activeSelf;
+        bool wasActive = _gliderMechanic != _noGlider;
         _gliderMechanic.gameObject.SetActive(false);
-        _gliderMechanic = gliderMechanic;
-        if (wasActive) OpenGlider();
+        if (wasActive)
+        {
+            OpenGlider();
+        }
     }
 }

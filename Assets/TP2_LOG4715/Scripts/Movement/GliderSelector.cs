@@ -52,7 +52,7 @@ public class GliderSelector : MonoBehaviour
 
     public void SwitchToNextGlider(float direction = 1) {
         int nextGliderIndex = 0;
-        if (availableGliders.Count <= 0)
+        if (availableGliders.Count <= 1)
         {
             return;
         }
@@ -103,8 +103,11 @@ public class GliderSelector : MonoBehaviour
 
     public void OnNumberedGlideSwitch(InputAction.CallbackContext input) {
         if (input.performed) {
-            _selectedIndex = (int)input.ReadValue<float>();
-            SetActiveGlider(_selectedIndex);
+            _selectedIndex = (int)input.ReadValue<float>(); 
+            if (availableGliders.ContainsKey(_selectedIndex))
+            {
+                SetActiveGlider(_selectedIndex);
+            }
         }
     }
 

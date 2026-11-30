@@ -12,7 +12,7 @@ public class NoGlider : AbsGlider
     {
     }
 
-    override public void JumpStrategy()
+    override public void JumpStrategy(bool isGrounded)
     {
     }
 

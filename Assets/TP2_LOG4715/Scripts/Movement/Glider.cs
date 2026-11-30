@@ -4,7 +4,7 @@ public class Glider : AbsGlider
         TryGlide();
     }
 
-    public override void JumpStrategy() {
+    public override void JumpStrategy(bool isGrounded) {
         return;
     }
 

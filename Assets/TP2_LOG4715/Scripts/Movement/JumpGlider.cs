@@ -19,9 +19,12 @@ public class JumpGlider : AbsGlider
         }
     }
 
-    public override void JumpStrategy() {
-        if (_maxJumpCount > JumpCount && !_character.GetComponent<Rubberband>().isInRubberband) {
-            JumpCount++;
+    public override void JumpStrategy(bool isGrounded) {
+        if (_maxJumpCount > JumpCount /*&& !_character.GetComponent<Rubberband>().isInRubberband*/) {
+            if (!isGrounded)
+            {
+                JumpCount++;
+            }
             _character.Rigidbody.linearVelocity = new Vector2(_character.Rigidbody.linearVelocityX, _character.m_JumpForce);
         }
     }

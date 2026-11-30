@@ -30,7 +30,7 @@ public abstract class AbsGlider : MonoBehaviour
 
     abstract public void MoveStrategy(float direction);
 
-    abstract public void JumpStrategy();
+    abstract public void JumpStrategy(bool isGrounded);
 
     abstract public bool PerformAirDirectionCheckStrategy();
 }
