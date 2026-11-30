@@ -73,7 +73,6 @@ public class GliderHands : AbsGlider
         _isTryingGrab = false;
         if (collision.gameObject.CompareTag("Ground")) {
             _lastWallDirection = _wallDirection;
-            _wallDirection = 0;
             _isWallGrabbing = false;
             _character.StartCoroutine(WallGrabStopRoutine());
         }
@@ -135,6 +134,8 @@ public class GliderHands : AbsGlider
 
     private IEnumerator WallGrabStopRoutine()
     {
+        yield return new WaitForSeconds(0.05f);
+        _wallDirection = 0;
         canWallGrab = false;
         yield return new WaitForSeconds(m_WallGrabRegenCooldownTime);
         canWallGrab = true;

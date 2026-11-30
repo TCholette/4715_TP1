@@ -46,6 +46,7 @@ public class TVZone : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Player") && Input.GetKey(KeyCode.W))
             {
+                MusicControl.Instance.StartMusic();
                 collision.gameObject.transform.position = tpPosition.position;
             }
         }

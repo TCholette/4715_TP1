@@ -82,11 +82,13 @@ public class PlatformerCharacter2D : MonoBehaviour
     public void RunDeathAnim()
     {
         sphereAnim.SetTrigger("die");
+        MusicControl.Instance.SetLowPass(2);
         _moveSound.Stop();
         PlayDieSound();
     }
     public void RunRespawnAnim()
     {
+        MusicControl.Instance.SetLowPass(0);
         sphereAnim.SetTrigger("respawn");
     }
 

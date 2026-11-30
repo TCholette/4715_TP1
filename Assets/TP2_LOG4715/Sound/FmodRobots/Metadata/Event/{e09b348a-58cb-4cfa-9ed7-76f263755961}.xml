@@ -38,6 +38,9 @@
 		</relationship>
 	</object>
 	<object class="MasterTrack" id="{4dbfcb4e-a1aa-42e0-9960-7d68766c8d6b}">
+		<relationship name="automationTracks">
+			<destination>{6af078f7-a6a9-4732-824d-22eb59a9450b}</destination>
+		</relationship>
 		<relationship name="modules">
 			<destination>{9e43003a-8dda-4dc3-a4e6-272502feee61}</destination>
 			<destination>{d0095a9a-fa92-47b4-b6ca-585eddd94dec}</destination>
@@ -55,7 +58,7 @@
 			<destination>{16b26428-9f40-4a24-a5a0-090afa56a161}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{f25418a4-2308-44ad-a645-c7b09a6ac5b8}</destination>
+			<destination>{22f964ef-2e63-4c7b-a48e-edc2652f57d1}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{3c8893ab-a491-4c69-9309-7dbe3c456a9a}">
@@ -69,13 +72,13 @@
 			<value>true</value>
 		</property>
 		<property name="dopplerScale">
-			<value>245</value>
+			<value>345</value>
 		</property>
 		<property name="minimumDistance">
-			<value>8</value>
+			<value>3.79999995</value>
 		</property>
 		<property name="maximumDistance">
-			<value>25</value>
+			<value>24.5</value>
 		</property>
 	</object>
 	<object class="MarkerTrack" id="{66e91e7e-b880-4782-a79f-62d122c9e18d}" />
@@ -88,9 +91,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{06d3dcdf-c60e-42f9-be13-dbbc594bfb3a}">
-		<property name="volume">
-			<value>10</value>
-		</property>
 		<relationship name="effectChain">
 			<destination>{7cbc9d9d-85e8-49ac-bda8-90f38a0efdec}</destination>
 		</relationship>
@@ -101,6 +101,11 @@
 			<destination>{4e530531-db18-472e-9beb-408800f0cce7}</destination>
 		</relationship>
 	</object>
+	<object class="AutomationTrack" id="{6af078f7-a6a9-4732-824d-22eb59a9450b}">
+		<relationship name="automator">
+			<destination>{ff3f454e-b1cd-428c-ac19-3f76bd63fcc0}</destination>
+		</relationship>
+	</object>
 	<object class="SingleSound" id="{9e43003a-8dda-4dc3-a4e6-272502feee61}">
 		<property name="length">
 			<value>8</value>
@@ -108,6 +113,15 @@
 		<property name="timelockedOffset">
 			<value>0.5</value>
 		</property>
+		<property name="volume">
+			<value>-6.5</value>
+		</property>
+		<property name="pitch">
+			<value>-6</value>
+		</property>
+		<relationship name="automators">
+			<destination>{ff3f454e-b1cd-428c-ac19-3f76bd63fcc0}</destination>
+		</relationship>
 		<relationship name="modulators">
 			<destination>{1c51b4dd-1d82-491e-acd5-14a90975b60e}</destination>
 		</relationship>
@@ -156,11 +170,17 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{7cbc9d9d-85e8-49ac-bda8-90f38a0efdec}">
 		<relationship name="effects">
+			<destination>{0089c46e-e91c-4ae5-80d1-51a611a7128f}</destination>
 			<destination>{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}</destination>
 			<destination>{8738d108-eacb-4797-b300-4876ea704a85}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{c4d78c89-fb6b-4199-afca-7006023d1762}" />
+	<object class="Automator" id="{ff3f454e-b1cd-428c-ac19-3f76bd63fcc0}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>pitch</value>
+		</property>
+	</object>
 	<object class="LFOModulator" id="{1c51b4dd-1d82-491e-acd5-14a90975b60e}">
 		<property name="nameOfPropertyBeingModulated">
 			<value>pitch</value>
@@ -178,7 +198,7 @@
 			<value>6</value>
 		</property>
 		<property name="depth">
-			<value>3</value>
+			<value>1</value>
 		</property>
 	</object>
 	<object class="TransitionSourceFadeOutCurve" id="{8c7faa26-c892-4a27-8d08-51ec9259635f}">
@@ -213,8 +233,26 @@
 			<destination>{d5e7709b-efe9-4ce5-8098-e90bb01222c9}</destination>
 		</relationship>
 	</object>
+	<object class="LimiterEffect" id="{0089c46e-e91c-4ae5-80d1-51a611a7128f}">
+		<property name="boost">
+			<value>9.40000057</value>
+		</property>
+		<property name="release">
+			<value>48</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}" />
-	<object class="SpatialiserEffect" id="{8738d108-eacb-4797-b300-4876ea704a85}" />
+	<object class="SpatialiserEffect" id="{8738d108-eacb-4797-b300-4876ea704a85}">
+		<property name="distanceRolloffType">
+			<value>3</value>
+		</property>
+		<property name="extentMode">
+			<value>1</value>
+		</property>
+		<property name="userStereoSeparation">
+			<value>180</value>
+		</property>
+	</object>
 	<object class="AutomationPoint" id="{ae05c836-efdf-41e3-8f50-f9c30e94115d}">
 		<property name="position">
 			<value>0</value>
