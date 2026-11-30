@@ -5,6 +5,8 @@ public class PlayerEventManager : MonoBehaviour
 {
     public static PlayerEventManager Instance;
 
+    [SerializeField] private UiFader _fader;
+
     public static event Action OnPlayerDeath;
     public static event Action<int> OnPlayerCheckpoint;
 
@@ -14,7 +16,7 @@ public class PlayerEventManager : MonoBehaviour
         OnPlayerCheckpoint = null;
         Instance = this;
         OnPlayerDeath += Die;
-
+        _fader.gameObject.SetActive(true);
     }
 
     bool isDying = false;
