@@ -28,12 +28,12 @@ public class PlayerEventManager : MonoBehaviour
         GetComponent<PlatformerCharacter2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         GetComponent<Rigidbody2D>().simulated = false;
-        UiFader.Instance.Activate(after: () => {
+        UiFader.Instance.SetBaseAlpha(1, false, after: () => {
             gameObject.transform.position = CheckPointManager.currentActiveCheckPoint.startZone.position;
             isDying = false;
             GetComponent<Rigidbody2D>().simulated = true;
             GetComponent<PlatformerCharacter2D>().RunRespawnAnim();
-            UiFader.Instance.Deactivate(after: () =>
+            UiFader.Instance.SetBaseAlpha(0, false, after: () =>
             {
                 GetComponent<PlatformerCharacter2D>().enabled = true;
             }); 
