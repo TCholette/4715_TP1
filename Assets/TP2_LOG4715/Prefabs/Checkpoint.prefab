@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 684477517368424293}
   - component: {fileID: 8834680388907118401}
   - component: {fileID: 1243616996019277336}
+  - component: {fileID: 4596309482482387687}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -153,11 +154,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointTrigger
   _isStartOfLevel: 0
+  _isNoPoints: 0
   _isEndOfLevel: 0
+  _maxScoreGain: 0
+  _timeTolerance: 0
   sprite: {fileID: 8020940660296462591}
   activated: {fileID: -3448120935943364757, guid: d330af81bbbbb4f42b11c51362ae2f14, type: 3}
   deactivated: {fileID: 3301549609868922437, guid: d330af81bbbbb4f42b11c51362ae2f14, type: 3}
   startZone: {fileID: 3563397060239096757}
+  index: 0
 --- !u!114 &1243616996019277336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,3 +175,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52e593d5e791f8e4a824b214721aeb1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotSaveZone
+--- !u!114 &4596309482482387687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5381945420570523972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaedcb5b7efdc94cb070e6d704de5b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneDarkness
+  alpha: 0

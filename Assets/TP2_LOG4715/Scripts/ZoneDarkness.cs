@@ -7,7 +7,7 @@ public class ZoneDarkness : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            UiFader.Instance.SetBaseAlpha(alpha);
+            UiFader.Instance.SetBaseAlpha(alpha, true);
         }
     }
 }
