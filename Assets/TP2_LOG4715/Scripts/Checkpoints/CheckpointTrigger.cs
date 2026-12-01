@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 public class CheckpointTrigger : MonoBehaviour
@@ -15,6 +16,7 @@ public class CheckpointTrigger : MonoBehaviour
     [SerializeField] private Sprite deactivated;
     [SerializeField] public Transform startZone;
     [SerializeField] public int index;
+    [SerializeField] private StudioEventEmitter _sound;
 
     public void Deactivate()
     {
@@ -47,6 +49,7 @@ public class CheckpointTrigger : MonoBehaviour
             PlayerEventManager.Instance.RunCheckpoint(index);
             if (_canBeActivated && !_isNoPoints)
             {
+                _sound.Play();
                 _canBeActivated = false;
                 if (ScoreManager.Instance == null)
                 {

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{3cb7f11e-9e71-4b45-9a97-a92177f375e3}">
+		<property name="name">
+			<value>JumpNumber</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1e0b03b3-ed8b-48d1-a6d7-6c65f2849d41}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{480e4865-0a25-4cf3-a0c2-de0cc5249555}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{480e4865-0a25-4cf3-a0c2-de0cc5249555}">
+		<property name="parameterType">
+			<value>1</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="isHeld">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

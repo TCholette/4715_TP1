@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 858045669027901212}
   - component: {fileID: 3596625353503240054}
   - component: {fileID: 3176770862768707888}
+  - component: {fileID: 6560060860128476370}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -193,3 +194,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39e80e5b47e207e4b8cc2d3f2e9d3fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotLoseZone
+--- !u!114 &6560060860128476370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3158017788301875917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -324319022
+      Data2: 1290638460
+      Data3: 1134058379
+      Data4: -363178531
+    Path: event:/Enemies/FlyingBot
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 3.4
+  OverrideMaxDistance: 15

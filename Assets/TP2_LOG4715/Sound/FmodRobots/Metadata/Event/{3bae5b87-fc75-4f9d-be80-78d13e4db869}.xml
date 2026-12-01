@@ -105,7 +105,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{936d75fd-0029-4974-a945-cbe4d97e8959}" />
 	<object class="SingleSound" id="{7bab8068-1c11-4da9-9d15-720447bb3079}">
-		<property name="name" />
 		<property name="volume">
 			<value>-9</value>
 		</property>
@@ -158,7 +157,7 @@
 			<value>-80</value>
 		</property>
 		<property name="attackTime">
-			<value>880</value>
+			<value>2400</value>
 		</property>
 		<property name="decayTime">
 			<value>600</value>

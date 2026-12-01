@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 public class GliderHands : AbsGlider
@@ -12,6 +13,7 @@ public class GliderHands : AbsGlider
     [SerializeField] private Collider2D _collider;
     private const float GRAB_GRAVITY_COMPENSATION = 10f;
 
+    private StudioEventEmitter _slidingSound;
 
     private bool _isTryingGrab = false;
     private bool _isWallGrabbing = false;
@@ -24,6 +26,9 @@ public class GliderHands : AbsGlider
 
     public static bool canWallGrab = false;
 
+    private void Awake() {
+        _slidingSound = _character.CreateSoundEvent("event:/Robot/Sliding");
+    }
 
     public override void FixedUpdateStrategy() {
         if (_character.IsGrounded)
@@ -64,6 +69,7 @@ public class GliderHands : AbsGlider
                     StopCoroutine(_wallGrabRoutine);
                 }
                 _wallGrabRoutine = _character.StartCoroutine(WallGrabTimerRoutine());
+                if (_slidingSound.IsPlaying()) _slidingSound.Stop();
             }
 
         }
@@ -84,16 +90,24 @@ public class GliderHands : AbsGlider
             _character.Rigidbody.linearVelocityY = Mathf.Abs(direction) * _character.MaxSpeed * _wallSpeedMultiplier;
             _character.Rigidbody.linearVelocityX = 0;
             anim.SetTrigger("isClimbing");
+            if (_slidingSound.IsPlaying()) _slidingSound.Stop();
+            _character.StopFallingSound();
         }
         else if (_isTryingGrab) {
             _character.Rigidbody.linearVelocityY = Mathf.Abs(direction) * _character.MaxSpeed * _wallFallMultiplier;
             anim.SetTrigger("isGrabbing");
+            if(!_slidingSound.IsPlaying()) _slidingSound.Play();
+            _character.StopFallingSound();
         }
         else {
             anim.SetTrigger("isIdle");
+            if(_slidingSound.IsPlaying()) _slidingSound.Stop();
         }
     }
 
+    public void PlayClimbingSound() {
+        _character.PlaySoundEvent("event:/Robot/Climbing");
+    }
 
     public override void JumpStrategy(bool isGrounded) {
         if (_wallDirection != 0) {
@@ -108,6 +122,7 @@ public class GliderHands : AbsGlider
                 _character.transform.localScale = theScale;
                 _character.m_FacingRight = false;
                 _character.Rigidbody.linearVelocity = new Vector2(-_wallJumpHorizontalForce, _character.m_JumpForce);
+                _character.PlayJumpSound();
             }
             else {
                 Vector3 theScale = _character.transform.localScale;
@@ -115,6 +130,7 @@ public class GliderHands : AbsGlider
                 _character.transform.localScale = theScale;
                 _character.m_FacingRight = true;
                 _character.Rigidbody.linearVelocity = new Vector2(_wallJumpHorizontalForce, _character.m_JumpForce);
+                _character.PlayJumpSound();
             }
         }
     }

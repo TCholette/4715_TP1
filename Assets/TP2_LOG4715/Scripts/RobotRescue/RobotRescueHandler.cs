@@ -28,6 +28,7 @@ public class RobotRescueHandler : MonoBehaviour
         foreach (RobotRescue robot in _allRobots)
         {
             _rescueAmount++;
+            robot.PlaySoundEvent("event:/Interactions/Rescue").setParameterByNameWithLabel("rescueSuccess", "Success");
             Destroy(robot.gameObject);
             rescueText.text = "Robots Seccourus: " + _rescueAmount;
             ScoreManager.Instance.AddScore(scoreGainPerRobot);

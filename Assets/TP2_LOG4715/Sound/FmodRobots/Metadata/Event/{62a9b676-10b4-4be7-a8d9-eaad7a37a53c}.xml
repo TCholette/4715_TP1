@@ -5,7 +5,7 @@
 			<value>Rescue</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>2</value>
 		</property>
 		<relationship name="folder">
 			<destination>{a89147f7-90a3-42fd-910c-3f8191c216d2}</destination>
@@ -60,7 +60,17 @@
 			<destination>{b6673725-eb38-40d8-b4fc-0ec984957bcd}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{d3102743-bb79-4aad-8b27-f8faf26dd388}" />
+	<object class="EventAutomatableProperties" id="{d3102743-bb79-4aad-8b27-f8faf26dd388}">
+		<property name="isPersistent">
+			<value>true</value>
+		</property>
+		<property name="minimumDistance">
+			<value>4</value>
+		</property>
+		<property name="maximumDistance">
+			<value>2200</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{a489ab86-f1f2-40e6-829d-5887b7f85253}" />
 	<object class="Timeline" id="{1fad7544-ad6f-460a-a469-5f96cbf72851}">
 		<property name="isProxyEnabled">
@@ -117,6 +127,7 @@
 			<destination>{8d40143a-d0ab-4351-8c70-647cf5bfe30c}</destination>
 			<destination>{99f34e5e-efd1-4450-8f6f-c48c3f5a9d08}</destination>
 			<destination>{d4dfaae4-9d41-470e-97cb-1cfdd9b58c76}</destination>
+			<destination>{d8ba25ec-c809-4f07-aad1-676cd4071058}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2e6a434b-42f6-40ab-9376-31a84f3df7a4}" />
@@ -144,4 +155,5 @@
 			<value>-80</value>
 		</property>
 	</object>
+	<object class="SpatialiserEffect" id="{d8ba25ec-c809-4f07-aad1-676cd4071058}" />
 </objects>

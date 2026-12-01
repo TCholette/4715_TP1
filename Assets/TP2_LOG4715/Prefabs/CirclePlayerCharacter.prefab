@@ -752,6 +752,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 46642b2f-ff24-4282-8e8e-9bff0f511873
     m_ActionName: 'Player/NumberedGlideSwitch[/Keyboard/1,/Keyboard/2,/Keyboard/3]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 18db3a9f-abdf-4a68-b031-0b0667f85482
+    m_ActionName: 'UI/Menu[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -886,6 +890,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
   _fader: {fileID: 0}
+  _deathCountText: {fileID: 0}
 --- !u!114 &7321176937940631881
 MonoBehaviour:
   m_ObjectHideFlags: 0

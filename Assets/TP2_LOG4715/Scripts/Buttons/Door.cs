@@ -1,13 +1,17 @@
+using FMODUnity;
 using UnityEngine;
 
 public class Door : ToggleWithButton
 {
     [SerializeField] protected Animator anim;
     [SerializeField] protected Collider2D collision;
+    [SerializeField] protected StudioEventEmitter sound;
 
     protected override void Open()
     {
         anim.SetBool("isOpen", true);
+        sound.Play();
+        sound.EventInstance.setParameterByNameWithLabel("DoorState", "opening");
     }
 
     protected override void Close()
@@ -16,6 +20,8 @@ public class Door : ToggleWithButton
         if (collision != null)
         {
             collision.enabled = true;
+            sound.Play();
+            sound.EventInstance.setParameterByNameWithLabel("DoorState", "closing");
         }
     }
 

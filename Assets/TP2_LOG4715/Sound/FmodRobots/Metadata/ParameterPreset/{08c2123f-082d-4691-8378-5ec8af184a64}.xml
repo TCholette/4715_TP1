@@ -16,7 +16,7 @@
 			<value>2</value>
 		</property>
 		<property name="maximum">
-			<value>9</value>
+			<value>12</value>
 		</property>
 		<property name="enumerationLabels">
 			<value>Start</value>
@@ -28,6 +28,9 @@
 			<value>LasersStart</value>
 			<value>LasersMiddle</value>
 			<value>LasersEnd</value>
+			<value>LavaStart</value>
+			<value>LavaEnd</value>
+			<value>Ending</value>
 		</property>
 		<property name="isGlobal">
 			<value>true</value>

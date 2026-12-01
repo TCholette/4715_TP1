@@ -24,6 +24,7 @@ public class JumpGlider : AbsGlider
             if (!isGrounded)
             {
                 JumpCount++;
+                _character.PlayJumpSound(JumpCount);
             }
             _character.Rigidbody.linearVelocity = new Vector2(_character.Rigidbody.linearVelocityX, _character.m_JumpForce);
         }

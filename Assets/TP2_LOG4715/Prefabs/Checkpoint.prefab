@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 1243616996019277336}
   - component: {fileID: 4596309482482387687}
   - component: {fileID: 4933243915678247837}
+  - component: {fileID: 131956916216013436}
+  - component: {fileID: 114534160369313620}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -164,6 +166,7 @@ MonoBehaviour:
   deactivated: {fileID: 3301549609868922437, guid: d330af81bbbbb4f42b11c51362ae2f14, type: 3}
   startZone: {fileID: 3563397060239096757}
   index: 0
+  _sound: {fileID: 131956916216013436}
 --- !u!114 &1243616996019277336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,6 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52e593d5e791f8e4a824b214721aeb1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RobotSaveZone
+  _sound: {fileID: 114534160369313620}
 --- !u!114 &4596309482482387687
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,3 +252,70 @@ SpriteMask:
   m_IsCustomRangeActive: 0
   m_SpriteSortPoint: 0
   m_MaskSource: 0
+--- !u!114 &131956916216013436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5381945420570523972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: Player
+  EventReference:
+    Guid:
+      Data1: 1418057393
+      Data2: 1094656636
+      Data3: 1620045467
+      Data4: -928853698
+    Path: event:/Interactions/Checkpoint
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &114534160369313620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5381945420570523972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1655289462
+      Data2: 1273434292
+      Data3: -1377117784
+      Data4: 1017460602
+    Path: event:/Interactions/Rescue
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params:
+  - Name: rescueSuccess
+    Value: 0
+    ID:
+      data1: 0
+      data2: 0
+  OverrideAttenuation: 0
+  OverrideMinDistance: 4
+  OverrideMaxDistance: 7.2000003

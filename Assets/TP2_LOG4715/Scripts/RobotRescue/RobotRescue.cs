@@ -1,3 +1,5 @@
+using FMOD.Studio;
+using FMODUnity;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -14,6 +16,14 @@ public class RobotRescue : MonoBehaviour
     [SerializeField] private TextMeshPro text;
     [SerializeField] private Animator anim;
 
+    public EventInstance PlaySoundEvent(string eventName) {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference(eventName);
+        sound.Play();
+        EventInstance instance = sound.EventInstance;
+        Destroy(sound);
+        return instance;
+    }
 
     private void Awake()
     {
@@ -60,6 +70,8 @@ public class RobotRescue : MonoBehaviour
     {
         anim.SetBool("isFollowing", false);
         text.text = "Nooon!";
+        PlaySoundEvent("event:/Interactions/Rescue").setParameterByNameWithLabel("rescueSuccess", "Fail");
+
         if (!_isResetting)
         {
             _isResetting = true;

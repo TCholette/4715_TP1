@@ -58,7 +58,17 @@
 			<destination>{22f964ef-2e63-4c7b-a48e-edc2652f57d1}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{f2a8c70f-bbc8-43a5-8d6a-dc224bd97174}" />
+	<object class="EventAutomatableProperties" id="{f2a8c70f-bbc8-43a5-8d6a-dc224bd97174}">
+		<property name="maxVoices">
+			<value>10</value>
+		</property>
+		<property name="voiceStealing">
+			<value>4</value>
+		</property>
+		<property name="minimumDistance">
+			<value>3</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{5e149124-80b5-4429-88f3-4a4a954fb3ae}" />
 	<object class="Timeline" id="{142a2a1d-fa69-4fbf-94ec-5223df899a74}">
 		<relationship name="modules">
@@ -70,7 +80,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{07054dca-5215-447a-9bf0-162905b41856}">
 		<property name="volume">
-			<value>-8</value>
+			<value>-13.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{2dbb19c9-567e-42a2-98c3-13afb60500ed}</destination>
@@ -85,6 +95,9 @@
 	<object class="SingleSound" id="{21071c2b-7479-46c0-9687-23212cc3414e}">
 		<property name="length">
 			<value>10.035010416666667</value>
+		</property>
+		<property name="pitch">
+			<value>-9</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{4d31bef4-1149-4f4d-bbf4-3dbf171f14dd}</destination>
@@ -133,6 +146,7 @@
 		<relationship name="effects">
 			<destination>{b8f1bcc5-d8d8-4170-becb-256714f86da6}</destination>
 			<destination>{39e20cd7-9aa7-4f30-a9c4-8d82510cce16}</destination>
+			<destination>{15fb9a00-32d3-4ef9-be16-83226d4ef061}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{a272758b-fc3d-417c-9001-8722d245b1df}" />
@@ -176,6 +190,11 @@
 		<relationship name="modulators">
 			<destination>{e76eae9d-b1d4-468d-8c4f-419b0798a9d2}</destination>
 		</relationship>
+	</object>
+	<object class="ObjectSpatialiserEffect" id="{15fb9a00-32d3-4ef9-be16-83226d4ef061}">
+		<property name="distanceRolloffType">
+			<value>1</value>
+		</property>
 	</object>
 	<object class="AutomationPoint" id="{5e54fb51-0096-494d-a264-34ccd1a15bbf}">
 		<property name="position">

@@ -196,11 +196,25 @@ public class PlatformerCharacter2D : MonoBehaviour
         transform.localScale = theScale;
     }
 
-    private void PlayJumpSound() {
+    public void PlayJumpSound(int jumpNumber = 0) {
         StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
         sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Jump");
         sound.Play();
+        sound.SetParameter("jumpNumber", jumpNumber);
         Destroy(sound);
+    }
+
+    public void PlaySoundEvent(string eventName){
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference(eventName);
+        sound.Play();
+        Destroy(sound);
+    }
+
+    public StudioEventEmitter CreateSoundEvent(string eventName) {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference(eventName);
+        return sound;
     }
 
     private void PlayFallingSound() {
@@ -211,8 +225,8 @@ public class PlatformerCharacter2D : MonoBehaviour
         if(!_fallingSound.IsPlaying()) _fallingSound.Play();
     }
 
-    private void StopFallingSound() {
-        if (_fallingSound != null) {
+    public void StopFallingSound() {
+        if (_fallingSound != null && _fallingSound.IsPlaying()) {
             _fallingSound.Stop();
         }
     }

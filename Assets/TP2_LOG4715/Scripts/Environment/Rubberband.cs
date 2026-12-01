@@ -1,3 +1,4 @@
+using FMODUnity;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,11 +13,18 @@ public class Rubberband : MonoBehaviour
     [SerializeField] private float minJumpMod = 0.5f;
     [SerializeField] private float horizontalExtraForce = 1.5f;
 
+    [SerializeField] PlatformerCharacter2D _character;
+    private StudioEventEmitter _rubberSound;
+
     private bool _isJumping = false;
 
     private Coroutine stretchRoutine;
 
     [SerializeField] private LineRenderer timer;
+
+    private void Awake() {
+        _rubberSound = _character.CreateSoundEvent("event:/Interactions/RepulsorCharge");
+    }
 
     public void OnTriggerEnter2D(Collider2D col)
     {
@@ -28,6 +36,8 @@ public class Rubberband : MonoBehaviour
                 if (stretchRoutine != null)
                 {
                     StopCoroutine(stretchRoutine);
+                    _rubberSound.Stop();
+                    _character.PlaySoundEvent("event:/Interactions/RepulsorEject");
                 }
                 StartCoroutine(Timer());
             }
@@ -50,6 +60,7 @@ public class Rubberband : MonoBehaviour
         if (col.gameObject.layer == LayerMask.NameToLayer("rubberband"))
         {
             isInRubberband = false;
+            _rubberSound.Stop();
         }
     }
 
@@ -63,6 +74,7 @@ public class Rubberband : MonoBehaviour
             {
                 if (stretchRoutine != null)
                 {
+                    _rubberSound.Stop();
                     StopCoroutine(stretchRoutine);
                 }
                 StartCoroutine(Timer());
@@ -90,6 +102,8 @@ public class Rubberband : MonoBehaviour
                 Vector3 sendDirection = Camera.main.ScreenToWorldPoint(mousePos) - transform.position;
                 rigid.AddForce(forceMod * rubberbandForce * new Vector3(sendDirection.normalized.x * horizontalExtraForce, sendDirection.normalized.y), ForceMode2D.Impulse);
                 jumped = true;
+                _rubberSound.Stop();
+                _character.PlaySoundEvent("event:/Interactions/RepulsorEject");
             }
         }
     }
@@ -99,12 +113,14 @@ public class Rubberband : MonoBehaviour
     {
         float time = 0;
         timer.gameObject.SetActive(true);
+        _rubberSound.Play();
         while (time < maxTimeSec)
         {
             time += Time.deltaTime;
 
             float maxDelta = 1;
             float delta = Mathf.Lerp(0, maxDelta, time / maxTimeSec);
+            _rubberSound.SetParameter("RepulsorCharge", delta);
 
             timer.SetPosition(0, new Vector3(transform.position.x - delta, timer.transform.position.y + 2, transform.position.z));
             timer.SetPosition(1, new Vector3(transform.position.x + delta, timer.transform.position.y + 2, transform.position.z));

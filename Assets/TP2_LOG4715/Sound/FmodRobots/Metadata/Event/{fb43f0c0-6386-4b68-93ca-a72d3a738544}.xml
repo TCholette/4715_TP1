@@ -58,7 +58,17 @@
 			<destination>{22f964ef-2e63-4c7b-a48e-edc2652f57d1}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{a9810f44-376e-46f0-8005-9cf2af3b8745}" />
+	<object class="EventAutomatableProperties" id="{a9810f44-376e-46f0-8005-9cf2af3b8745}">
+		<property name="maxVoices">
+			<value>25</value>
+		</property>
+		<property name="voiceStealing">
+			<value>4</value>
+		</property>
+		<property name="minimumDistance">
+			<value>2.60000014</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{842316cf-7640-4dae-b337-3c39e6c19d7a}" />
 	<object class="Timeline" id="{f2792f18-bf9d-4d17-abdc-add139ec8373}">
 		<relationship name="modules">
@@ -134,6 +144,7 @@
 			<destination>{04f3542e-ae8b-4e93-8cf7-e067bc9197d4}</destination>
 			<destination>{540ffb2b-48ca-4611-9748-e405296fc91d}</destination>
 			<destination>{42ec824b-643d-450f-b6db-a843c9095caf}</destination>
+			<destination>{bbddf61d-126a-4578-afba-ba802e3a38c4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2ec2f2b5-57d9-4db7-b9f1-0e50768da212}" />
@@ -180,6 +191,7 @@
 			<value>0.529999971</value>
 		</property>
 	</object>
+	<object class="ObjectSpatialiserEffect" id="{bbddf61d-126a-4578-afba-ba802e3a38c4}" />
 	<object class="AutomationPoint" id="{84f2ecc4-d024-4579-9353-be2368315ef1}">
 		<property name="position">
 			<value>0</value>
