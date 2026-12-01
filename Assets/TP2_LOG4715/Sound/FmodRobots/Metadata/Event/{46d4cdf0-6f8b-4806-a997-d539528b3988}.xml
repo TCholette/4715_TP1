@@ -80,7 +80,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{81ff55bc-14ef-4839-aaef-7598dd65dc9d}">
 		<property name="volume">
-			<value>-12</value>
+			<value>-15.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{7538fdd5-0bd5-4a3f-8211-06d7dadcd246}</destination>
@@ -105,8 +105,8 @@
 	<object class="MixerBusPanner" id="{1820a2c5-b7e6-4ef6-8111-784c11174137}" />
 	<object class="MixerBusEffectChain" id="{7538fdd5-0bd5-4a3f-8211-06d7dadcd246}">
 		<relationship name="effects">
-			<destination>{3d851614-de9b-4644-9c74-a3331768961f}</destination>
 			<destination>{4c57fb99-4140-45bc-91ea-794d86701438}</destination>
+			<destination>{3d851614-de9b-4644-9c74-a3331768961f}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{3fc68fc5-94a5-4a2b-ab57-7f2a5d868d0c}" />
@@ -129,7 +129,6 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{411d273a-7da6-496a-addd-579c05f8b5f0}" />
-	<object class="MixerBusFader" id="{3d851614-de9b-4644-9c74-a3331768961f}" />
 	<object class="MultibandEqEffect" id="{4c57fb99-4140-45bc-91ea-794d86701438}">
 		<property name="filterTypeA">
 			<value>10</value>
@@ -159,6 +158,7 @@
 			<value>5.55465126</value>
 		</property>
 	</object>
+	<object class="MixerBusFader" id="{3d851614-de9b-4644-9c74-a3331768961f}" />
 	<object class="LFOModulator" id="{bffd135b-73f5-49c7-9fcf-a6b7a8924913}">
 		<property name="nameOfPropertyBeingModulated">
 			<value>pitch</value>

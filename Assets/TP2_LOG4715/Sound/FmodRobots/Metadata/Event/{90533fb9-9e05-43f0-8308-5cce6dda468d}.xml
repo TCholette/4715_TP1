@@ -5,7 +5,7 @@
 			<value>Door</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{a89147f7-90a3-42fd-910c-3f8191c216d2}</destination>
@@ -75,6 +75,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{8503fdd7-a9e0-4d0e-b9ec-ff4a1cbda6dc}">
+		<property name="volume">
+			<value>7</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{7a3970cd-a91e-4909-adfa-e37398e3cc96}</destination>
 		</relationship>
@@ -103,8 +106,9 @@
 	<object class="MixerBusPanner" id="{b6b9d5d3-9111-4186-b6f4-947c5dd5dc94}" />
 	<object class="MixerBusEffectChain" id="{7a3970cd-a91e-4909-adfa-e37398e3cc96}">
 		<relationship name="effects">
-			<destination>{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}</destination>
+			<destination>{9b59db73-c462-4f10-a48e-38f1ac459629}</destination>
 			<destination>{73cee1c1-22e8-43dd-b9c4-8348e4cc51fc}</destination>
+			<destination>{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{812908b5-b27b-44af-8c8f-f86bb78a0cd0}" />
@@ -123,7 +127,17 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{91187131-e8e7-4d06-abc9-be3460bb3a70}" />
-	<object class="MixerBusFader" id="{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}" />
+	<object class="ChannelMixEffect" id="{9b59db73-c462-4f10-a48e-38f1ac459629}">
+		<property name="outputGrouping">
+			<value>1</value>
+		</property>
+		<property name="gain00">
+			<value>3.5</value>
+		</property>
+		<property name="gain01">
+			<value>-80</value>
+		</property>
+	</object>
 	<object class="PitchShifterEffect" id="{73cee1c1-22e8-43dd-b9c4-8348e4cc51fc}">
 		<property name="pitch">
 			<value>1.35000002</value>
@@ -132,6 +146,7 @@
 			<value>256</value>
 		</property>
 	</object>
+	<object class="MixerBusFader" id="{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}" />
 	<object class="Automator" id="{3882cce9-1462-4738-ad6b-49c652bbbf56}">
 		<property name="nameOfPropertyBeingAutomated">
 			<value>pitch</value>

@@ -88,6 +88,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{b9299935-38d7-4544-be22-84bf05320e6d}">
+		<property name="volume">
+			<value>-8</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{768ed1a6-5d5f-42f6-a617-7949d0983d0a}</destination>
 		</relationship>
@@ -112,10 +115,10 @@
 	<object class="MixerBusEffectChain" id="{768ed1a6-5d5f-42f6-a617-7949d0983d0a}">
 		<relationship name="effects">
 			<destination>{4776d2c7-4cb0-42dc-8ec5-b6d370c4a712}</destination>
-			<destination>{e45701c3-631f-4386-b7e9-08dc5288aec4}</destination>
 			<destination>{f20f010a-4ce5-444b-a30c-9a9e76655838}</destination>
 			<destination>{81e7f43c-ef62-4952-9048-83845907bd02}</destination>
 			<destination>{715710c6-9258-4537-a991-105da27a4aa7}</destination>
+			<destination>{e45701c3-631f-4386-b7e9-08dc5288aec4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{db404a20-9351-4a67-87ba-425b402f864f}" />
@@ -166,7 +169,6 @@
 			<value>-30</value>
 		</property>
 	</object>
-	<object class="MixerBusFader" id="{e45701c3-631f-4386-b7e9-08dc5288aec4}" />
 	<object class="SpatialiserEffect" id="{f20f010a-4ce5-444b-a30c-9a9e76655838}" />
 	<object class="MultibandEqEffect" id="{81e7f43c-ef62-4952-9048-83845907bd02}">
 		<property name="filterTypeA">
@@ -205,4 +207,5 @@
 			<value>-29</value>
 		</property>
 	</object>
+	<object class="MixerBusFader" id="{e45701c3-631f-4386-b7e9-08dc5288aec4}" />
 </objects>

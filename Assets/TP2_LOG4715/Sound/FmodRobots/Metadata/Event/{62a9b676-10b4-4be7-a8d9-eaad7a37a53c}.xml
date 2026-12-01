@@ -124,15 +124,15 @@
 	<object class="MixerBusPanner" id="{1926485e-e3fa-4115-b99c-31f2e196aab0}" />
 	<object class="MixerBusEffectChain" id="{8e9e6b28-17c9-46c6-8025-0d48f3ea1227}">
 		<relationship name="effects">
-			<destination>{8d40143a-d0ab-4351-8c70-647cf5bfe30c}</destination>
 			<destination>{99f34e5e-efd1-4450-8f6f-c48c3f5a9d08}</destination>
 			<destination>{d4dfaae4-9d41-470e-97cb-1cfdd9b58c76}</destination>
+			<destination>{8d40143a-d0ab-4351-8c70-647cf5bfe30c}</destination>
+			<destination>{e11b2f2a-a2be-4985-bef9-27d94636016b}</destination>
 			<destination>{d8ba25ec-c809-4f07-aad1-676cd4071058}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2e6a434b-42f6-40ab-9376-31a84f3df7a4}" />
 	<object class="MixerBusFader" id="{672f6d56-dc5c-459f-a852-14502f6b345a}" />
-	<object class="MixerBusFader" id="{8d40143a-d0ab-4351-8c70-647cf5bfe30c}" />
 	<object class="PitchShifterEffect" id="{99f34e5e-efd1-4450-8f6f-c48c3f5a9d08}">
 		<property name="pitch">
 			<value>1.50400007</value>
@@ -153,6 +153,12 @@
 		</property>
 		<property name="gain01">
 			<value>-80</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{8d40143a-d0ab-4351-8c70-647cf5bfe30c}" />
+	<object class="ThreeEQEffect" id="{e11b2f2a-a2be-4985-bef9-27d94636016b}">
+		<property name="highGain">
+			<value>-11</value>
 		</property>
 	</object>
 	<object class="SpatialiserEffect" id="{d8ba25ec-c809-4f07-aad1-676cd4071058}" />

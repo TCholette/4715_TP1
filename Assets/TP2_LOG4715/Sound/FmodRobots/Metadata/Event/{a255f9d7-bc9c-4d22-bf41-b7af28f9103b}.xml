@@ -80,7 +80,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{07054dca-5215-447a-9bf0-162905b41856}">
 		<property name="volume">
-			<value>-13.5</value>
+			<value>-80</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{2dbb19c9-567e-42a2-98c3-13afb60500ed}</destination>
@@ -144,9 +144,10 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{2dbb19c9-567e-42a2-98c3-13afb60500ed}">
 		<relationship name="effects">
-			<destination>{b8f1bcc5-d8d8-4170-becb-256714f86da6}</destination>
 			<destination>{39e20cd7-9aa7-4f30-a9c4-8d82510cce16}</destination>
+			<destination>{109a1ba5-e022-4849-af75-2eb708efb84b}</destination>
 			<destination>{15fb9a00-32d3-4ef9-be16-83226d4ef061}</destination>
+			<destination>{b8f1bcc5-d8d8-4170-becb-256714f86da6}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{a272758b-fc3d-417c-9001-8722d245b1df}" />
@@ -182,20 +183,25 @@
 			<destination>{0437571d-71d8-4a5b-b74a-02efa1eafcb5}</destination>
 		</relationship>
 	</object>
-	<object class="MixerBusFader" id="{b8f1bcc5-d8d8-4170-becb-256714f86da6}" />
 	<object class="PitchShifterEffect" id="{39e20cd7-9aa7-4f30-a9c4-8d82510cce16}">
 		<property name="pitch">
-			<value>0.839999974</value>
+			<value>0.729999959</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{e76eae9d-b1d4-468d-8c4f-419b0798a9d2}</destination>
 		</relationship>
+	</object>
+	<object class="GainEffect" id="{109a1ba5-e022-4849-af75-2eb708efb84b}">
+		<property name="gain">
+			<value>-18.5</value>
+		</property>
 	</object>
 	<object class="ObjectSpatialiserEffect" id="{15fb9a00-32d3-4ef9-be16-83226d4ef061}">
 		<property name="distanceRolloffType">
 			<value>1</value>
 		</property>
 	</object>
+	<object class="MixerBusFader" id="{b8f1bcc5-d8d8-4170-becb-256714f86da6}" />
 	<object class="AutomationPoint" id="{5e54fb51-0096-494d-a264-34ccd1a15bbf}">
 		<property name="position">
 			<value>0</value>

@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{7122d9dd-786f-49c1-80e4-3cbeafe767ef}">
+		<property name="volume">
+			<value>-3</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{43ca7bf3-0f57-4d80-8fa3-5428d04e8644}</destination>
 		</relationship>
@@ -95,8 +98,8 @@
 	<object class="MixerBusPanner" id="{b5d2a85f-312d-445c-93f2-40dba8df2a9d}" />
 	<object class="MixerBusEffectChain" id="{43ca7bf3-0f57-4d80-8fa3-5428d04e8644}">
 		<relationship name="effects">
-			<destination>{fdc72f7e-600a-438d-9cfc-4c740d433c0c}</destination>
 			<destination>{f340e10b-5db4-4ded-8c2e-3fffe288b699}</destination>
+			<destination>{fdc72f7e-600a-438d-9cfc-4c740d433c0c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{f67f3a32-1332-4143-9139-dc5d36941a0f}" />
@@ -113,7 +116,6 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{39416030-fd51-4676-a6af-866076122647}" />
-	<object class="MixerBusFader" id="{fdc72f7e-600a-438d-9cfc-4c740d433c0c}" />
 	<object class="MultibandEqEffect" id="{f340e10b-5db4-4ded-8c2e-3fffe288b699}">
 		<property name="filterTypeA">
 			<value>3</value>
@@ -134,6 +136,7 @@
 			<value>13.3563604</value>
 		</property>
 	</object>
+	<object class="MixerBusFader" id="{fdc72f7e-600a-438d-9cfc-4c740d433c0c}" />
 	<object class="RandomizerModulator" id="{548b155c-9094-4444-8d95-4f372adc463b}">
 		<property name="nameOfPropertyBeingModulated">
 			<value>pitch</value>
