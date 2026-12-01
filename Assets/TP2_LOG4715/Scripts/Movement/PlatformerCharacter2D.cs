@@ -16,6 +16,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] public float m_Acceleration;
 
     [SerializeField] private StudioEventEmitter _moveSound;
+    private StudioEventEmitter _fallingSound;
 
     private bool _hasGlider;
     private bool m_Grounded;
@@ -45,6 +46,8 @@ public class PlatformerCharacter2D : MonoBehaviour
     {
         if (collision.otherCollider == m_feetCollider && collision.gameObject.CompareTag("Ground"))
         {
+            PlayLandingSound();
+            StopFallingSound();
             m_Grounded = true;
         }
     }
@@ -72,7 +75,10 @@ public class PlatformerCharacter2D : MonoBehaviour
 
         if (IsGrounded)
         {
+            StopFallingSound();
             GliderHands.canWallGrab = true;
+        } else {
+            PlayFallingSound();
         }
 
         Move(m_MoveDirection);
@@ -193,6 +199,27 @@ public class PlatformerCharacter2D : MonoBehaviour
     private void PlayJumpSound() {
         StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
         sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Jump");
+        sound.Play();
+        Destroy(sound);
+    }
+
+    private void PlayFallingSound() {
+        if(_fallingSound == null) {
+            _fallingSound = gameObject.AddComponent<StudioEventEmitter>();
+            _fallingSound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Falling");
+        }
+        if(!_fallingSound.IsPlaying()) _fallingSound.Play();
+    }
+
+    private void StopFallingSound() {
+        if (_fallingSound != null) {
+            _fallingSound.Stop();
+        }
+    }
+
+    private void PlayLandingSound() {
+        StudioEventEmitter sound = gameObject.AddComponent<StudioEventEmitter>();
+        sound.EventReference = RuntimeManager.PathToEventReference("event:/Robot/Landing");
         sound.Play();
         Destroy(sound);
     }

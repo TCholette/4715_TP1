@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{971c9820-a699-450a-8fd9-fb277dea5f46}">
+		<property name="name">
+			<value>rescueSuccess</value>
+		</property>
+		<relationship name="folder">
+			<destination>{59e91f69-f131-41f1-b4dc-5416300c7baf}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{fa1337c9-c835-48ac-b247-31d1d7078e5e}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{fa1337c9-c835-48ac-b247-31d1d7078e5e}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Success</value>
+			<value>Fail</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

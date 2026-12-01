@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d11503f0-c7e1-4ffb-aafd-406df96cd18e}">
+		<property name="assetPath">
+			<value>Repulsor Wind (Bounce) [2026-11-30 190841].wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.66204166666666664</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{29012d7e-a58d-46ed-8961-b1701f73c4b6}</destination>
+		</relationship>
+	</object>
+</objects>

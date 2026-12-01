@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{84003ee0-4845-438d-b14c-f00078f9d4c8}">
+		<property name="name">
+			<value>RepulsorCharge</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1e0b03b3-ed8b-48d1-a6d7-6c65f2849d41}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{519b26f7-7e78-43c7-99ea-9215ad75fd7f}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{519b26f7-7e78-43c7-99ea-9215ad75fd7f}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

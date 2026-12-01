@@ -73,7 +73,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{f1c66a1f-3a7e-44d5-a3fe-dea7f2d3c16e}">
 		<property name="volume">
-			<value>-5</value>
+			<value>-10.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{5f773c5e-2121-416a-98a2-804307b67321}</destination>
@@ -99,7 +99,6 @@
 	<object class="MixerBusEffectChain" id="{5f773c5e-2121-416a-98a2-804307b67321}">
 		<relationship name="effects">
 			<destination>{8796a324-70c6-4b34-9adb-5e9491ae900b}</destination>
-			<destination>{a6e4fdfe-4cd9-4d69-b712-99f2b991f8b2}</destination>
 			<destination>{399bc60c-2207-47e5-8dea-141b9aba2f4b}</destination>
 			<destination>{64675ff7-54f8-4a6e-a231-25963687ee87}</destination>
 		</relationship>
@@ -111,16 +110,11 @@
 			<destination>{92986218-d2d5-4ba0-95b1-e107ffadbb27}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{5cbf83c3-8737-4d36-a114-c6d6977e4ad5}</destination>
+			<destination>{d50ae044-728a-45b1-b5dd-04f04ea14496}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{5ca5d084-cf5a-46ff-a7d1-efea6f51cdbf}" />
 	<object class="MixerBusFader" id="{8796a324-70c6-4b34-9adb-5e9491ae900b}" />
-	<object class="TremoloEffect" id="{a6e4fdfe-4cd9-4d69-b712-99f2b991f8b2}">
-		<property name="frequency">
-			<value>20</value>
-		</property>
-	</object>
 	<object class="DistortionEffect" id="{399bc60c-2207-47e5-8dea-141b9aba2f4b}">
 		<property name="level">
 			<value>0.564999998</value>
@@ -162,7 +156,7 @@
 			<value>220</value>
 		</property>
 		<property name="peakValue">
-			<value>-26</value>
+			<value>-15</value>
 		</property>
 	</object>
 </objects>

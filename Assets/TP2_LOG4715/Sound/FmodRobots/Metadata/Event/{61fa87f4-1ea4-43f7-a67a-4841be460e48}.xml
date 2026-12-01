@@ -104,7 +104,7 @@
 			<destination>{fbd3ef58-2d80-403b-a16a-fcab266e9176}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{ac26eb81-5a50-4b47-bc3a-7da01d5f05e7}</destination>
+			<destination>{a635c411-6d28-4149-8aa1-c69dee542648}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{46e2bba7-47e9-4b54-bed5-030a57fd4575}" />

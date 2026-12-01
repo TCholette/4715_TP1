@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{f7b37ecf-5ede-43b8-9c24-09e689b6949b}">
+		<property name="assetPath">
+			<value>Falling (Bounce) [2026-11-30 194227].wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>10.035010416666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{29012d7e-a58d-46ed-8961-b1701f73c4b6}</destination>
+		</relationship>
+	</object>
+</objects>
