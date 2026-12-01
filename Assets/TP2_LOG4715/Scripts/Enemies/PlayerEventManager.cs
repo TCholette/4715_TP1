@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class PlayerEventManager : MonoBehaviour
@@ -6,6 +7,8 @@ public class PlayerEventManager : MonoBehaviour
     public static PlayerEventManager Instance;
 
     [SerializeField] private UiFader _fader;
+    [SerializeField] private TextMeshProUGUI _deathCountText;
+    private int _deathCount;
 
     public static event Action OnPlayerDeath;
     public static event Action<int> OnPlayerCheckpoint;
@@ -23,6 +26,8 @@ public class PlayerEventManager : MonoBehaviour
     public void Die()
     {
         if (isDying) return;
+        _deathCount++;
+        _deathCountText.text = "Morts: " + _deathCount;
         GetComponent<PlatformerCharacter2D>().RunDeathAnim();
         isDying = true;
         GetComponent<PlatformerCharacter2D>().enabled = false;
