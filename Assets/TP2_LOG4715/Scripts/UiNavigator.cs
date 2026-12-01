@@ -6,7 +6,7 @@ public class UiNavigator : MonoBehaviour
     public void ToggleOptions()
     {
         _optionsMenu.SetActive(!_optionsMenu.activeInHierarchy);
-        if (_optionsMenu.activeInHierarchy) MusicControl.Instance.SetLowPass(3);
-        else MusicControl.Instance.SetLowPass(0);
+        if (_optionsMenu.activeInHierarchy) SoundControl.Instance.SetLowPass(3);
+        else SoundControl.Instance.SetLowPass(0);
     }
 }

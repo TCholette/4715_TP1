@@ -1,0 +1,41 @@
+using FMOD.Studio;
+using FMODUnity;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class SoundControl : MonoBehaviour
+{
+    [SerializeField] private StudioEventEmitter _sound;
+    public static SoundControl Instance;
+
+    private void Awake() {
+        if (Instance == null) {
+            Instance = this;
+        }
+    }
+
+
+    public void SetMusicVolume(float volume) {
+        SetVolume("bus:/Music", volume);
+    }
+    public void SetEnvironmentVolume(float volume) {
+        SetVolume("bus:/Environment", volume);
+    }
+    public void SetGameplayVolume(float volume) {
+        SetVolume("bus:/Gameplay", volume);
+    }
+    private void SetVolume(string bus, float volume)
+    {
+        Bus foundBus = RuntimeManager.GetBus(bus);
+        foundBus.setVolume(volume);
+    }
+
+    public void SetLowPass(int lowPass)
+    {
+        RuntimeManager.StudioSystem.setParameterByName("lowpass", lowPass);
+    }
+
+    public void StartMusic() {
+        _sound.Play();
+    }
+}
