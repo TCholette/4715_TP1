@@ -95,6 +95,9 @@ public class TelevisionText : MonoBehaviour
             {
                 switch (_messages[stringIndex][charIndex+1])
                 {
+                    case 'b':
+                        text.color = Color.blue;
+                        break;
                     case 'w':
                         text.color = Color.white;
                         break;

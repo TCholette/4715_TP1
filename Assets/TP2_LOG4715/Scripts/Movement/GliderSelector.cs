@@ -10,6 +10,7 @@ public class GliderSelector : MonoBehaviour
     [SerializeField] private List<Image> _uiIndicators;
     [SerializeField] private List<GameObject> _gliderObjects;
     [SerializeField] private List<Sprite> _gliderSprites;
+    [SerializeField] private List<Image> _gliderSelectors;
 
     [SerializeField] private int _selectedIndex = 0;
     [SerializeField] private GameObject _selector;
@@ -21,6 +22,8 @@ public class GliderSelector : MonoBehaviour
     {
         availableGliders.Add(index, (_gliderSprites[index], prev, next));
         SetActiveGlider(index);
+        _gliderSelectors[index].gameObject.SetActive(true);
+
     }
 
     public void SetActiveGlider(int gliderIndex) {
