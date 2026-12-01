@@ -12,6 +12,9 @@ public class SoundControl : MonoBehaviour
         if (Instance == null) {
             Instance = this;
         }
+        SetMusicVolume(0.5f);
+        SetGameplayVolume(0.5f);
+        SetEnvironmentVolume(0.5f);
     }
 
 
