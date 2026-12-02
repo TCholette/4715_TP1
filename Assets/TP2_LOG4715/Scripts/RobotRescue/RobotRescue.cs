@@ -33,10 +33,14 @@ public class RobotRescue : MonoBehaviour
         _spawn = transform.position;
         if (_isNoDeath)
         {
-            PlayerEventManager.OnPlayerDeath += () => Destroy(gameObject);
+            PlayerEventManager.OnPlayerDeath += SelfDestruct;
         }
     }
 
+    private void SelfDestruct() {
+        Destroy(gameObject);
+        PlayerEventManager.OnPlayerDeath -= SelfDestruct;
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
