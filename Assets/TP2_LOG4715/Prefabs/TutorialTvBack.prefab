@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3276663273519118748}
   - component: {fileID: 3025143187352842989}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Mask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1049362785452430794}
   - component: {fileID: 6317877736195452840}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: TutorialTvBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 7946503417753419406}
   - component: {fileID: 7529557581518253154}
   - component: {fileID: 8150520585497009449}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
