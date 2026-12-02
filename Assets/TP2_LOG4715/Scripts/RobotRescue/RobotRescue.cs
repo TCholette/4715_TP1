@@ -30,7 +30,7 @@ public class RobotRescue : MonoBehaviour
 
     private void Awake()
     {
-        _spawn = transform.position;
+        _spawn = transform.localPosition;
         if (_isNoDeath)
         {
             PlayerEventManager.OnPlayerDeath += SelfDestruct;
@@ -95,10 +95,10 @@ public class RobotRescue : MonoBehaviour
     private IEnumerator ResetTimer()
     {
         int i = 0;
-        Vector3 basePos = transform.position;
-        while (Vector3.Distance(transform.position, _spawn) > 0.1f)
+        Vector3 basePos = transform.localPosition;
+        while (Vector3.Distance(transform.localPosition, _spawn) > 0.1f)
         {
-            transform.position = Vector3.Lerp(basePos, _spawn, i/100f);
+            transform.localPosition = Vector3.Lerp(basePos, _spawn, i/100f);
             i++;
             yield return null;
         }
