@@ -745,6 +745,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4952977406438487304, guid: 59243e8dd574650488137067d8aabb19, type: 3}
+      propertyPath: OverrideMaxDistance
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4962667440078461605, guid: 59243e8dd574650488137067d8aabb19, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -783,6 +787,7 @@ PrefabInstance:
     - {fileID: 7486372498507152014, guid: 59243e8dd574650488137067d8aabb19, type: 3}
     m_RemovedGameObjects:
     - {fileID: 1480013045689481713, guid: 59243e8dd574650488137067d8aabb19, type: 3}
+    - {fileID: 3923315214542777422, guid: 59243e8dd574650488137067d8aabb19, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59243e8dd574650488137067d8aabb19, type: 3}

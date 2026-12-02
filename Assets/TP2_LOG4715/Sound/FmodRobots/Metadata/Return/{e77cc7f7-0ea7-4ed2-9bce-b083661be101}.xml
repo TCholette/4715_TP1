@@ -25,6 +25,18 @@
 	</object>
 	<object class="MixerBusPanner" id="{b1dae239-6321-4b5b-917a-bf5a3d043d98}" />
 	<object class="SFXReverbEffect" id="{5fba8004-0b13-46be-b7da-dccb99e4196e}">
+		<property name="HFDecayRatio">
+			<value>64.5</value>
+		</property>
+		<property name="diffusion">
+			<value>70</value>
+		</property>
+		<property name="highCut">
+			<value>3600</value>
+		</property>
+		<property name="earlyLateMix">
+			<value>70</value>
+		</property>
 		<property name="wetLevel">
 			<value>0</value>
 		</property>

@@ -58,6 +58,9 @@
 			<destination>{eb109e06-99b7-4dc6-84d1-e2a493d5186d}</destination>
 			<destination>{0ddfca8d-eebf-4232-ba9f-f63ccd99b48e}</destination>
 			<destination>{b5d7c947-be5d-4ca4-964e-3241a0085304}</destination>
+			<destination>{2cebf741-dd98-4eb3-a836-f2ac3c53e216}</destination>
+			<destination>{26bf227d-6165-42be-bcae-75775569efd2}</destination>
+			<destination>{b33d917f-86c9-43dc-9e12-44ec2e60dfce}</destination>
 		</relationship>
 	</object>
 	<object class="AutomationPoint" id="{72ad909c-2fc6-4848-af69-f755c7bcae65}">
@@ -127,6 +130,30 @@
 	<object class="AutomationPoint" id="{b5d7c947-be5d-4ca4-964e-3241a0085304}">
 		<property name="position">
 			<value>11</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{2cebf741-dd98-4eb3-a836-f2ac3c53e216}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{26bf227d-6165-42be-bcae-75775569efd2}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{b33d917f-86c9-43dc-9e12-44ec2e60dfce}">
+		<property name="position">
+			<value>2</value>
 		</property>
 		<property name="value">
 			<value>-80</value>

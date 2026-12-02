@@ -59,10 +59,17 @@
 			<destination>{b6b9d5d3-9111-4186-b6f4-947c5dd5dc94}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{b6673725-eb38-40d8-b4fc-0ec984957bcd}</destination>
+			<destination>{22f964ef-2e63-4c7b-a48e-edc2652f57d1}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{ccbfc0f4-a70c-4309-a94c-7a0913b65db9}" />
+	<object class="EventAutomatableProperties" id="{ccbfc0f4-a70c-4309-a94c-7a0913b65db9}">
+		<property name="minimumDistance">
+			<value>3.60000014</value>
+		</property>
+		<property name="maximumDistance">
+			<value>9.19999981</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{caf909cd-7108-42d8-8423-91f9d62f9e56}" />
 	<object class="Timeline" id="{2c10056d-4f51-4cf5-9db6-c02e4f5991e6}">
 		<property name="isProxyEnabled">
@@ -109,6 +116,7 @@
 			<destination>{9b59db73-c462-4f10-a48e-38f1ac459629}</destination>
 			<destination>{73cee1c1-22e8-43dd-b9c4-8348e4cc51fc}</destination>
 			<destination>{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}</destination>
+			<destination>{8bd675a0-4501-4d97-965b-958641db8eb8}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{812908b5-b27b-44af-8c8f-f86bb78a0cd0}" />
@@ -147,6 +155,7 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{0f1af6e0-8f37-45a4-9f0d-4f8658154a4f}" />
+	<object class="ObjectSpatialiserEffect" id="{8bd675a0-4501-4d97-965b-958641db8eb8}" />
 	<object class="Automator" id="{3882cce9-1462-4738-ad6b-49c652bbbf56}">
 		<property name="nameOfPropertyBeingAutomated">
 			<value>pitch</value>
