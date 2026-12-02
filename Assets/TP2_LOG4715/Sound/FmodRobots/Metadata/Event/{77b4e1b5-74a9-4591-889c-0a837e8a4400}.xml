@@ -106,6 +106,9 @@
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{bd9dfead-e367-4e9e-8483-7973d3044d68}">
+		<property name="isPersistent">
+			<value>true</value>
+		</property>
 		<property name="maxVoices">
 			<value>1</value>
 		</property>
@@ -155,6 +158,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{2b7e17da-f705-45fe-a826-e01a9f2f5c4a}">
+		<relationship name="modulators">
+			<destination>{5c0745d9-3068-41ec-ad59-e4e13646d49f}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{834b9847-91bb-4aef-abd3-291ea841a2ad}</destination>
 		</relationship>
@@ -166,6 +172,9 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{fc03b3f4-73c0-48d3-b9eb-a93acf1cc9e0}">
+		<property name="start">
+			<value>265.8461666666667</value>
+		</property>
 		<property name="length">
 			<value>133.03845833333332</value>
 		</property>
@@ -223,7 +232,7 @@
 	</object>
 	<object class="SingleSound" id="{3313eee3-974a-4f78-912b-dbee8b05fe7f}">
 		<property name="start">
-			<value>147.69231250000001</value>
+			<value>413.53847916666666</value>
 		</property>
 		<property name="length">
 			<value>46.153833333333324</value>
@@ -250,7 +259,7 @@
 	</object>
 	<object class="SingleSound" id="{2e1b35d6-c6e5-46e1-8c86-b5785197f555}">
 		<property name="start">
-			<value>199.384625</value>
+			<value>465.23079166666651</value>
 		</property>
 		<property name="length">
 			<value>16.615375</value>
@@ -421,7 +430,7 @@
 	</object>
 	<object class="SingleSound" id="{59fc8f95-9bb7-454b-9f31-996a42c7e85e}">
 		<property name="start">
-			<value>236.30768749999999</value>
+			<value>502.15385416666652</value>
 		</property>
 		<property name="length">
 			<value>44.307687499999986</value>
@@ -435,7 +444,7 @@
 	</object>
 	<object class="SingleSound" id="{5771413c-31e1-4900-b9f7-7dd947373711}">
 		<property name="start">
-			<value>280.61537499999997</value>
+			<value>546.46154166666668</value>
 		</property>
 		<property name="length">
 			<value>59.078510524075682</value>
@@ -449,7 +458,7 @@
 	</object>
 	<object class="SingleSound" id="{ed8ecfd2-65b1-4de2-adda-2aa6fa291834}">
 		<property name="start">
-			<value>354.46154166666668</value>
+			<value>620.30770833333338</value>
 		</property>
 		<property name="length">
 			<value>95.956729166666662</value>
@@ -526,9 +535,6 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{216e4640-7176-4485-9b07-fab576886538}">
-		<property name="start">
-			<value>472.61537499999997</value>
-		</property>
 		<property name="length">
 			<value>195.69599999999997</value>
 		</property>
@@ -593,7 +599,7 @@
 	</object>
 	<object class="LoopRegion" id="{4487ddd7-3abc-42c2-aa3a-9e8ff972c17a}">
 		<property name="position">
-			<value>0</value>
+			<value>265.8461666666667</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -616,7 +622,7 @@
 	</object>
 	<object class="LoopRegion" id="{706bc14b-9926-4e82-a69e-18cbf302e856}">
 		<property name="position">
-			<value>44.3076875</value>
+			<value>310.15385416666675</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -639,7 +645,7 @@
 	</object>
 	<object class="LoopRegion" id="{772d7a87-5628-411b-b000-bd2da1c674b8}">
 		<property name="position">
-			<value>88.615375</value>
+			<value>354.46154166666668</value>
 		</property>
 		<property name="length">
 			<value>44.307708333333323</value>
@@ -662,7 +668,7 @@
 	</object>
 	<object class="LoopRegion" id="{62294db5-2ddf-4d12-b2c5-b716d78b7acb}">
 		<property name="position">
-			<value>147.69231250000001</value>
+			<value>413.53847916666666</value>
 		</property>
 		<property name="length">
 			<value>44.307687499999979</value>
@@ -685,7 +691,7 @@
 	</object>
 	<object class="LoopRegion" id="{968c7bb5-6e05-42a3-967e-d6539b4f6695}">
 		<property name="position">
-			<value>199.384625</value>
+			<value>465.23079166666651</value>
 		</property>
 		<property name="length">
 			<value>14.76922916666666</value>
@@ -708,7 +714,7 @@
 	</object>
 	<object class="LoopRegion" id="{14c66ce1-d08a-46aa-9449-96440aff6af1}">
 		<property name="position">
-			<value>236.30768749999999</value>
+			<value>502.15385416666652</value>
 		</property>
 		<property name="length">
 			<value>44.307687499999986</value>
@@ -728,7 +734,7 @@
 	</object>
 	<object class="LoopRegion" id="{5f25d592-3294-45de-ba97-4618be7b18fd}">
 		<property name="position">
-			<value>280.61537499999997</value>
+			<value>546.46154166666668</value>
 		</property>
 		<property name="length">
 			<value>14.769250000000083</value>
@@ -748,7 +754,7 @@
 	</object>
 	<object class="LoopRegion" id="{cc2b30bd-f2bb-4ce9-bee2-79c0c0eebda9}">
 		<property name="position">
-			<value>295.38462500000003</value>
+			<value>561.23079166666673</value>
 		</property>
 		<property name="length">
 			<value>14.769229166666689</value>
@@ -768,7 +774,7 @@
 	</object>
 	<object class="LoopRegion" id="{24e19150-343c-4b37-934a-b07449f2f8b8}">
 		<property name="position">
-			<value>310.15384615384619</value>
+			<value>576.00001282051278</value>
 		</property>
 		<property name="length">
 			<value>29.538466346153911</value>
@@ -788,13 +794,10 @@
 	</object>
 	<object class="LoopRegion" id="{83a430a9-3399-47d2-bc32-db697de74bb6}">
 		<property name="position">
-			<value>0</value>
+			<value>265.8461666666667</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
-		</property>
-		<property name="quantizationInterval">
-			<value>5</value>
 		</property>
 		<property name="looping">
 			<value>2</value>
@@ -814,7 +817,7 @@
 	</object>
 	<object class="LoopRegion" id="{58284203-045f-4d67-95f3-0d4151c2c57d}">
 		<property name="position">
-			<value>44.3076875</value>
+			<value>310.15385416666675</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -843,7 +846,7 @@
 	</object>
 	<object class="LoopRegion" id="{c089084e-66a2-401c-b891-742cd6c0ce6d}">
 		<property name="position">
-			<value>88.615384615384613</value>
+			<value>354.46155128205135</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -872,7 +875,7 @@
 	</object>
 	<object class="LoopRegion" id="{6f3a6dc5-fce1-413b-83cf-edd8cc56ebc1}">
 		<property name="position">
-			<value>147.69230769230771</value>
+			<value>413.53847435897421</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -901,7 +904,7 @@
 	</object>
 	<object class="LoopRegion" id="{fe686654-fe7b-484e-8fd1-73ecd1b5ddc5}">
 		<property name="position">
-			<value>236.30768749999999</value>
+			<value>502.15385416666652</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -930,7 +933,7 @@
 	</object>
 	<object class="LoopRegion" id="{ee9c8819-8422-45d4-8494-2c85406242d9}">
 		<property name="position">
-			<value>280.61537499999997</value>
+			<value>546.46154166666668</value>
 		</property>
 		<property name="length">
 			<value>14.769250000000071</value>
@@ -956,7 +959,7 @@
 	</object>
 	<object class="LoopRegion" id="{943380cc-7f0c-4c94-bbf1-a072639c4562}">
 		<property name="position">
-			<value>295.38462500000003</value>
+			<value>561.23079166666673</value>
 		</property>
 		<property name="length">
 			<value>14.769221153846175</value>
@@ -985,7 +988,7 @@
 	</object>
 	<object class="LoopRegion" id="{bae1df5d-edac-4005-912c-d2ae586bf1d4}">
 		<property name="position">
-			<value>310.15384615384619</value>
+			<value>576.00001282051278</value>
 		</property>
 		<property name="length">
 			<value>29.538466346153896</value>
@@ -1014,7 +1017,7 @@
 	</object>
 	<object class="LoopRegion" id="{2aec7bf8-ba40-43de-958d-297d2f619359}">
 		<property name="position">
-			<value>199.384625</value>
+			<value>465.23079166666651</value>
 		</property>
 		<property name="length">
 			<value>14.769229166666676</value>
@@ -1043,7 +1046,7 @@
 	</object>
 	<object class="LoopRegion" id="{8b3216a9-e777-4199-b48d-56714224d5cb}">
 		<property name="position">
-			<value>354.46154166666668</value>
+			<value>620.30770833333338</value>
 		</property>
 		<property name="length">
 			<value>14.769229166666655</value>
@@ -1063,7 +1066,7 @@
 	</object>
 	<object class="LoopRegion" id="{d7624b5f-557f-48c9-bea3-88c882bd98ef}">
 		<property name="position">
-			<value>354.46154166666668</value>
+			<value>620.30770833333338</value>
 		</property>
 		<property name="length">
 			<value>14.769229166666676</value>
@@ -1089,7 +1092,7 @@
 	</object>
 	<object class="LoopRegion" id="{7d7595b4-f0b0-4ee8-90b8-265321fd0f3c}">
 		<property name="position">
-			<value>369.23077083333334</value>
+			<value>635.0769375000001</value>
 		</property>
 		<property name="length">
 			<value>44.3076875</value>
@@ -1118,7 +1121,7 @@
 	</object>
 	<object class="LoopRegion" id="{550b5a11-ee8f-465c-90f0-46d474ab4d42}">
 		<property name="position">
-			<value>369.23077083333334</value>
+			<value>635.0769375000001</value>
 		</property>
 		<property name="length">
 			<value>44.307687499999979</value>
@@ -1138,7 +1141,7 @@
 	</object>
 	<object class="LoopRegion" id="{7fcd2dac-9c1f-4298-a72b-e7db7026375f}">
 		<property name="position">
-			<value>413.53845833333332</value>
+			<value>679.38462499999957</value>
 		</property>
 		<property name="length">
 			<value>29.538458333333317</value>
@@ -1161,7 +1164,7 @@
 	</object>
 	<object class="LoopRegion" id="{f3d421f9-3477-47d5-a114-7d907d0b3215}">
 		<property name="position">
-			<value>413.53845833333332</value>
+			<value>679.38462499999957</value>
 		</property>
 		<property name="length">
 			<value>29.538458333333338</value>
@@ -1190,7 +1193,7 @@
 	</object>
 	<object class="LoopRegion" id="{bc803503-8a20-47c4-9f2f-d831e77fcc15}">
 		<property name="position">
-			<value>472.61537499999997</value>
+			<value>0</value>
 		</property>
 		<property name="length">
 			<value>192.00000000000003</value>
@@ -1213,7 +1216,7 @@
 	</object>
 	<object class="LoopRegion" id="{ff1877db-2c72-404f-8eae-b8f705969e42}">
 		<property name="position">
-			<value>472.61537499999997</value>
+			<value>0</value>
 		</property>
 		<property name="length">
 			<value>192.00000000000003</value>
@@ -1236,6 +1239,23 @@
 		<relationship name="transitionTimeline">
 			<destination>{b6c8957c-8e3f-4c05-a6e1-0c3e912294f1}</destination>
 		</relationship>
+	</object>
+	<object class="ADSRModulator" id="{5c0745d9-3068-41ec-ad59-e4e13646d49f}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="attackTime">
+			<value>0</value>
+		</property>
+		<property name="releaseTime">
+			<value>7200</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{834b9847-91bb-4aef-abd3-291ea841a2ad}">
 		<relationship name="effects">
