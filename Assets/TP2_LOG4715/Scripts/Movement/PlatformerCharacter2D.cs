@@ -18,6 +18,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] private StudioEventEmitter _moveSound;
     private StudioEventEmitter _fallingSound;
 
+
     private bool _hasGlider;
     private bool m_Grounded;
     private Rigidbody2D m_Rigidbody2D;
@@ -33,6 +34,7 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     [SerializeField] private NoGlider _noGlider;
     private AbsGlider _gliderMechanic;
+    public AbsGlider GliderMechanic { get { return _gliderMechanic; } }
 
     private void Awake()
     {

@@ -328,6 +328,7 @@ GameObject:
   - component: {fileID: 9148340881907899900}
   - component: {fileID: 8553396821627230630}
   - component: {fileID: 1481558880177836898}
+  - component: {fileID: -238986178569781408}
   m_Layer: 0
   m_Name: ButtonRed
   m_TagString: Ground
@@ -419,6 +420,9 @@ MonoBehaviour:
   buttonMode: 1
   closeTimer: 4
   startsEnabled: 0
+  _sound: {fileID: -238986178569781408}
+  canBeActivated: 1
+  canBeDeactivated: 1
 --- !u!95 &8553396821627230630
 Animator:
   serializedVersion: 7
@@ -500,3 +504,34 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &-238986178569781408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7408153597865159087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -343241589
+      Data2: 1317783032
+      Data3: 335834293
+      Data4: 1081689653
+    Path: event:/Interactions/Button
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 3
+  OverrideMaxDistance: 8.6

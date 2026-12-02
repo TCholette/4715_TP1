@@ -70,7 +70,7 @@
 			<value>true</value>
 		</property>
 		<property name="dopplerScale">
-			<value>265</value>
+			<value>500</value>
 		</property>
 		<property name="minimumDistance">
 			<value>1.60000002</value>

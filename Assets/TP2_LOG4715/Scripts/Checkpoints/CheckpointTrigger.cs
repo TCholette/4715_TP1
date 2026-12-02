@@ -40,37 +40,35 @@ public class CheckpointTrigger : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            CheckPointManager.currentActiveCheckPoint.Deactivate();
             if (sprite != null)
-            {
-                sprite.sprite = activated;
-            }
-            CheckPointManager.currentActiveCheckPoint = this;
-            PlayerEventManager.Instance.RunCheckpoint(index);
-            if (_canBeActivated && !_isNoPoints)
-            {
-                _sound.Play();
-                _canBeActivated = false;
-                if (ScoreManager.Instance == null)
-                {
-                    return;
-                }
-                if (!_isEndOfLevel)
-                {
-                    if (_maxScoreGain > 0)
-                    {
-                        ScoreManager.Instance.LapTimer(_maxScoreGain, _timeTolerance);
+            {   if (CheckPointManager.currentActiveCheckPoint != this) {
+                    _sound.Play();
+                    sprite.sprite = activated;
+                    CheckPointManager.currentActiveCheckPoint.Deactivate();
+
+                    CheckPointManager.currentActiveCheckPoint = this;
+                    PlayerEventManager.Instance.RunCheckpoint(index);
+                    if (_canBeActivated && !_isNoPoints) {
+                        _canBeActivated = false;
+                        if (ScoreManager.Instance == null) {
+                            return;
+                        }
+                        if (!_isEndOfLevel) {
+                            if (_maxScoreGain > 0) {
+                                ScoreManager.Instance.LapTimer(_maxScoreGain, _timeTolerance);
+                            }
+                            else {
+                                ScoreManager.Instance.StopTimer();
+                            }
+                        }
+                        else {
+                            ScoreManager.Instance.StopTimer();
+                        }
                     }
-                    else
-                    {
-                        ScoreManager.Instance.StopTimer();
-                    }
                 }
-                else
-                {
-                    ScoreManager.Instance.StopTimer();
-                }
+  
             }
+            
         }
     }
 }

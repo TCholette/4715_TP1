@@ -26,6 +26,16 @@ public class Wind : MonoBehaviour
         }
     }
 
+    public void OnTriggerExit2D(Collider2D col) {
+        var player = GetComponent<PlatformerCharacter2D>();
+        if (player != null) {
+            var glider = player.GliderMechanic;
+            if (glider != null) {
+                glider.StopWindSound();
+            }
+        }
+    }
+
     public void OnTriggerStay2D(Collider2D col)
     {
         var rigid = col.GetComponent<Rigidbody2D>();
@@ -42,6 +52,13 @@ public class Wind : MonoBehaviour
         else
         {
             rigid.AddForce(windDirection.normalized * windForce / 2, ForceMode2D.Force);
+        }
+        var player = GetComponent<PlatformerCharacter2D>();
+        if (player != null) {
+            var glider = player.GliderMechanic;
+            if (glider != null) {
+                glider.PlayWindSound();
+            }
         }
     }
 }

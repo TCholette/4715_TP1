@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 
 public enum ButtonMode
@@ -19,6 +20,9 @@ public class ButtonHandler: MonoBehaviour
     [SerializeField] private ButtonMode buttonMode;
     [SerializeField] private float closeTimer;
     [SerializeField] private bool startsEnabled = false;
+
+    [SerializeField] private StudioEventEmitter _sound;
+
     private bool _isEnabled;
     private bool _isReady = true;
 
@@ -89,6 +93,7 @@ public class ButtonHandler: MonoBehaviour
                     if (canBeActivated)
                     {
                         Activate();
+                        _sound.Play();
                     }
                 }
                 else
@@ -96,6 +101,7 @@ public class ButtonHandler: MonoBehaviour
                     if (canBeDeactivated)
                     {
                         Deactivate();
+                        _sound.Play();
                     }
                 }
             }

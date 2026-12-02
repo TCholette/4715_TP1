@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4722651528950403289}
   - component: {fileID: 3198088302300439606}
   - component: {fileID: 4427400796243351830}
+  - component: {fileID: 1708756259079051064}
   m_Layer: 0
   m_Name: Bridge Segment
   m_TagString: Untagged
@@ -156,6 +157,7 @@ MonoBehaviour:
   isEnabledWhenActive: 0
   anim: {fileID: 4427400796243351830}
   collision: {fileID: 4722651528950403289}
+  sound: {fileID: 1708756259079051064}
   next: {fileID: 0}
 --- !u!95 &4427400796243351830
 Animator:
@@ -179,3 +181,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1708756259079051064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4475696624053301374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 588943171
+      Data2: 1240216446
+      Data3: 717043630
+      Data4: -1454162282
+    Path: event:/Interactions/Bridge
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 3.6000001
+  OverrideMaxDistance: 9.2

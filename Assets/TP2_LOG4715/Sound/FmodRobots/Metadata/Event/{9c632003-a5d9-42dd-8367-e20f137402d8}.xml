@@ -5,7 +5,7 @@
 			<value>Falling</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{10949c21-1764-4be9-b08e-a4e67fa89622}</destination>
@@ -106,6 +106,7 @@
 	<object class="MixerBusEffectChain" id="{d8a7795a-008a-4f9f-9bad-d80e4b868102}">
 		<relationship name="effects">
 			<destination>{a7a0c7b5-6171-4777-97f2-ada84baa028c}</destination>
+			<destination>{7db4d246-1f1c-4a34-b499-19018b13d48d}</destination>
 			<destination>{c9d343ab-6140-476a-9976-7b0d23d1b2c0}</destination>
 		</relationship>
 	</object>
@@ -124,6 +125,14 @@
 	</object>
 	<object class="MixerBusFader" id="{4ba51e24-891e-43c5-b5d6-c63b6b68ace8}" />
 	<object class="MixerBusFader" id="{a7a0c7b5-6171-4777-97f2-ada84baa028c}" />
+	<object class="ChannelMixEffect" id="{7db4d246-1f1c-4a34-b499-19018b13d48d}">
+		<property name="outputGrouping">
+			<value>1</value>
+		</property>
+		<property name="gain01">
+			<value>-80</value>
+		</property>
+	</object>
 	<object class="MultibandEqEffect" id="{c9d343ab-6140-476a-9976-7b0d23d1b2c0}">
 		<property name="filterTypeC">
 			<value>8</value>

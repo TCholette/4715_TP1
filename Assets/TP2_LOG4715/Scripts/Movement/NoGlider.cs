@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class NoGlider : AbsGlider
 {
-
+    override public void PlayWindSound() {
+        StopWindSound();
+    }
     override public void FixedUpdateStrategy() {
     }
 
