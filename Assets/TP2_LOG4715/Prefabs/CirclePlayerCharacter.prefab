@@ -845,6 +845,7 @@ MonoBehaviour:
   maxTimeSec: 1
   minJumpMod: 0.5
   horizontalExtraForce: 1.5
+  _character: {fileID: 0}
   timer: {fileID: 2524607180165377127}
 --- !u!114 &4985639543545576845
 MonoBehaviour:
@@ -2069,6 +2070,7 @@ MonoBehaviour:
   inflated: {fileID: 21300000, guid: ed6943981c9689a48a363ebaab5ac794, type: 3}
   popped: {fileID: 21300000, guid: be9935888375b6e4db2ca37d266df329, type: 3}
   sprite: {fileID: 8940767850391030960}
+  secondJumpForce: 0
 --- !u!212 &8073184898462417875
 SpriteRenderer:
   serializedVersion: 2

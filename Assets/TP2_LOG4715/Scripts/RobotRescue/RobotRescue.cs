@@ -12,6 +12,9 @@ public class RobotRescue : MonoBehaviour
     private GameObject _player;
     private int _index = 0;
 
+
+    [SerializeField] private bool _isNoDeath;
+
     [SerializeField] private float robotSpeed;
     [SerializeField] private TextMeshPro text;
     [SerializeField] private Animator anim;
@@ -28,6 +31,10 @@ public class RobotRescue : MonoBehaviour
     private void Awake()
     {
         _spawn = transform.position;
+        if (_isNoDeath)
+        {
+            PlayerEventManager.OnPlayerDeath += () => Destroy(gameObject);
+        }
     }
 
 

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.LightTransport;
 using UnityEngine.UI;
 
 public class UiFader : MonoBehaviour
