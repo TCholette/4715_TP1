@@ -85,6 +85,8 @@ public class PlatformerCharacter2D : MonoBehaviour
 
         Move(m_MoveDirection);
         Jump();
+        float clampX = Mathf.Clamp(m_Rigidbody2D.linearVelocityX, -m_MaxSpeed, m_MaxSpeed);
+        m_Rigidbody2D.linearVelocityX = clampX;
     }
 
     public void RunDeathAnim()
@@ -108,7 +110,7 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext input)
     {
-        m_MoveDirection = input.ReadValue<Vector2>().x;
+        m_MoveDirection = Math.Sign(input.ReadValue<Vector2>().x);
     }
     public void Move(float direction)
     {
@@ -126,41 +128,46 @@ public class PlatformerCharacter2D : MonoBehaviour
             if (m_Grounded)
             {
                 if (!_moveSound.IsPlaying()) _moveSound.Play();
-                float targetVelocityX = direction * m_MaxSpeed;
-                m_Rigidbody2D.linearVelocityX = Mathf.MoveTowards(m_Rigidbody2D.linearVelocityX, targetVelocityX, m_Acceleration * Time.deltaTime);
             }
             else
             {
                 _moveSound.Stop();
-                float targetVelocityX = direction * m_MaxSpeed;
-                m_Rigidbody2D.linearVelocityX = Mathf.MoveTowards(m_Rigidbody2D.linearVelocityX, targetVelocityX, m_Acceleration * Time.deltaTime);
             }
+            m_Rigidbody2D.AddForceX(direction * m_Acceleration, ForceMode2D.Force);
 
             if ((direction < 0) == m_FacingRight)
             {
                 Flip();
             }
         }
-        else if (direction == 0 && !m_Grounded && _gliderMechanic.PerformAirDirectionCheckStrategy())
+        else if (direction == 0 && !m_Grounded)
         {
             _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
-            m_Rigidbody2D.linearVelocityX *= (float)Math.Exp(-m_AirDeceleration * Time.deltaTime);
 
-            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.05f)
+            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.1f)
             {
                 m_Rigidbody2D.linearVelocityX = 0f;
+            }
+            else
+            {
+                float sign = Math.Sign(-m_Rigidbody2D.linearVelocityX);
+                m_Rigidbody2D.AddForceX(sign * m_AirDeceleration, ForceMode2D.Force);
             }
         }
         else if (direction == 0 && m_Grounded)
         {
             _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
-            m_Rigidbody2D.linearVelocityX *= (float)Math.Exp(-m_Deceleration * Time.deltaTime);
 
-            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.05f)
+            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.1f)
             {
                 m_Rigidbody2D.linearVelocityX = 0f;
+            }
+            else
+            {
+                float sign = Math.Sign(-m_Rigidbody2D.linearVelocityX);
+                m_Rigidbody2D.AddForceX(sign * m_Deceleration, ForceMode2D.Force);
             }
         }
     }
@@ -172,7 +179,7 @@ public class PlatformerCharacter2D : MonoBehaviour
             {
                 PlayJumpSound();
                 float gliderMult = _gliderMechanic.jumpForceMultiplier;
-                m_Rigidbody2D.linearVelocityY = m_JumpForce * gliderMult;
+                m_Rigidbody2D.AddForceY( m_JumpForce * gliderMult, ForceMode2D.Impulse);
             }
         }
     }

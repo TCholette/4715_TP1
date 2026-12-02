@@ -116,12 +116,13 @@ public class GliderHands : AbsGlider
             }
             _character.m_IsMoveDisabled = true;
             inputDisableRoutine = _character.StartCoroutine(WallJumpTimer());
+            _character.Rigidbody.linearVelocityY = 0f;
             if (_wallDirection > 0) {
                 Vector3 theScale = _character.transform.localScale;
                 theScale.x = -Mathf.Abs(theScale.x);
                 _character.transform.localScale = theScale;
                 _character.m_FacingRight = false;
-                _character.Rigidbody.linearVelocity = new Vector2(-_wallJumpHorizontalForce, _character.m_JumpForce);
+                _character.Rigidbody.AddForce(new Vector2(-_wallJumpHorizontalForce, _wallJumpHorizontalForce), ForceMode2D.Impulse);
                 _character.PlayJumpSound();
             }
             else {
@@ -129,7 +130,7 @@ public class GliderHands : AbsGlider
                 theScale.x = Mathf.Abs(theScale.x);
                 _character.transform.localScale = theScale;
                 _character.m_FacingRight = true;
-                _character.Rigidbody.linearVelocity = new Vector2(_wallJumpHorizontalForce, _character.m_JumpForce);
+                _character.Rigidbody.AddForce(new Vector2(_wallJumpHorizontalForce, _wallJumpHorizontalForce), ForceMode2D.Impulse);
                 _character.PlayJumpSound();
             }
         }
