@@ -20,10 +20,10 @@ public class CameraZoomOutScript : MonoBehaviour
             float fov = Camera.main.fieldOfView;
             while (time < zoomOutTime) {
                 Camera.main.fieldOfView = Mathf.LerpAngle(fov, targetZoom, time / zoomOutTime);
-                if (Mathf.Abs(Camera.main.fieldOfView - targetZoom) < 0.5) Camera.main.fieldOfView = targetZoom;
                 time += Time.deltaTime;
                 yield return null;
             }
+            Camera.main.fieldOfView = targetZoom;
         }
     }
 
