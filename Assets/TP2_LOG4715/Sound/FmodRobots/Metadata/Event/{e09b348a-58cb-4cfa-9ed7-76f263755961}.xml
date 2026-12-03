@@ -5,7 +5,7 @@
 			<value>Laser</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{ed454000-08ec-4d63-9771-41245eab8026}</destination>
@@ -178,7 +178,7 @@
 		<relationship name="effects">
 			<destination>{0089c46e-e91c-4ae5-80d1-51a611a7128f}</destination>
 			<destination>{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}</destination>
-			<destination>{8738d108-eacb-4797-b300-4876ea704a85}</destination>
+			<destination>{d7564f34-15f6-4780-b5fd-1ced129fabef}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{c4d78c89-fb6b-4199-afca-7006023d1762}" />
@@ -248,17 +248,7 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}" />
-	<object class="SpatialiserEffect" id="{8738d108-eacb-4797-b300-4876ea704a85}">
-		<property name="distanceRolloffType">
-			<value>3</value>
-		</property>
-		<property name="extentMode">
-			<value>1</value>
-		</property>
-		<property name="userStereoSeparation">
-			<value>180</value>
-		</property>
-	</object>
+	<object class="ObjectSpatialiserEffect" id="{d7564f34-15f6-4780-b5fd-1ced129fabef}" />
 	<object class="AutomationPoint" id="{ae05c836-efdf-41e3-8f50-f9c30e94115d}">
 		<property name="position">
 			<value>0</value>
