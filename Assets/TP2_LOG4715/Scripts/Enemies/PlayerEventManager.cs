@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerEventManager : MonoBehaviour
 {
@@ -28,22 +27,16 @@ public class PlayerEventManager : MonoBehaviour
 
     public void DeactivatePlayer()
     {
-        GetComponent<PlayerInput>().enabled = false;
-        GetComponent<PlatformerCharacter2D>().enabled = false;
+        ScoreManager.Instance.isStopped = true;
+        GetComponent<PlatformerCharacter2D>().Disable();
         GetComponent<Rigidbody2D>().simulated = false;
-        StartCoroutine(Test());
     }
 
     public void ReactivatePlayer()
     {
-        GetComponent<PlatformerCharacter2D>().enabled = true;
+        ScoreManager.Instance.isStopped = false;
+        GetComponent<PlatformerCharacter2D>().Enable();
         GetComponent<Rigidbody2D>().simulated = true;
-    }
-
-    private IEnumerator Test()
-    {
-        yield return null;
-        GetComponent<PlayerInput>().enabled = true;
     }
 
     public void Die()

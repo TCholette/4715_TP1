@@ -7,6 +7,8 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private int _lossConstantDivisor = 1;
     [SerializeField] private TextMeshProUGUI _textTime;
     [SerializeField] private TextMeshProUGUI _textScore;
+
+    public bool isStopped = false;
     [SerializeField] private bool _showTimer = false;
     private Coroutine _timer;
     private bool _isTiming = false;
@@ -63,10 +65,13 @@ public class ScoreManager : MonoBehaviour
         while (_isTiming)
         {
             yield return null;
-            _timeS += Time.deltaTime;
-            if (_showTimer) _textTime.text = "Temps: " + _timeS.ToString("f3") + " - " + SnapshotScoreGain(maxScoreGain, timeTolerance);
+            if (!isStopped)
+            {
+                _timeS += Time.deltaTime;
+                if (_showTimer) _textTime.text = "Temps: " + _timeS.ToString("f3") + " - " + SnapshotScoreGain(maxScoreGain, timeTolerance);
+            }
         }
-        _currentScore += SnapshotScoreGain(maxScoreGain, timeTolerance);
-        _textScore.text = "Score: " + _currentScore.ToString();
+
+        AddScore(SnapshotScoreGain(maxScoreGain, timeTolerance));
     }
 }
