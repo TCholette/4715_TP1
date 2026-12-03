@@ -225,7 +225,7 @@ MonoBehaviour:
   NonRigidbodyVelocity: 0
   Params: []
   OverrideAttenuation: 0
-  OverrideMinDistance: 3
+  OverrideMinDistance: 3.4
   OverrideMaxDistance: 25
 --- !u!331 &716031936028419478
 SpriteMask:
@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Intensity: 0.2
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 1
-  m_ApplyToSortingLayers: 0000000021745cab33228bbf373530d9db62de689323b3a4058d81e78d33c27d
+  m_ApplyToSortingLayers: 33228bbf9323b3a48d33c27d
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
