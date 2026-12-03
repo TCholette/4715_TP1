@@ -115,11 +115,8 @@ public class EndScreenBaby : MonoBehaviour
         rg2d.simulated = false;
         pc2d.Disable();
         sequence = TubeSequence;
-        //UIFader.
-        //Susbcribe quadn fini de fader.
-        StartCoroutine(TimerTempo());
+        UiFader.Instance.FadeDarkscreen(1.8f, 1f, 0.2f, TPGameObjAuVolcan);
     }
-
     float tubeVy;
     private void TubeSequence()
     {
@@ -138,15 +135,10 @@ public class EndScreenBaby : MonoBehaviour
     [SerializeField] Transform volcanTransform;
     private void TPGameObjAuVolcan()
     {
+        UiFader.Instance.FadeDarkscreen(0.2f, 0f, 0);
         sequence = null;
         controlledGB.transform.position = volcanTransform.transform.position;
         PlayerSplineSetupSequence();
-    }
-
-    private IEnumerator TimerTempo()
-    {
-        yield return new WaitForSecondsRealtime(0.1f);//2);
-        TPGameObjAuVolcan();
     }
 
     float progress = 0f;
@@ -214,7 +206,7 @@ public class EndScreenBaby : MonoBehaviour
             return;
         }
         angleRepartition = 360;
-        //nbRobotCollecte = rbrh.RescueAmount;
+        nbRobotCollecte = rbrh.RescueAmount;
         if (nbRobotCollecte > 0)
         {
             angleRepartition /= nbRobotCollecte;

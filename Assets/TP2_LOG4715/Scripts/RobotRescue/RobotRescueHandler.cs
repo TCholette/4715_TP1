@@ -6,6 +6,7 @@ public class RobotRescueHandler : MonoBehaviour
 {
     [SerializeField] private int scoreGainPerRobot = 250;
     [SerializeField] private TextMeshProUGUI rescueText;
+    [SerializeField] private TextMeshProUGUI rescueText2;
     private int _rescueAmount = 0;
     public int RescueAmount { get => _rescueAmount; }
     private List<RobotRescue> _allRobots = new();
@@ -32,6 +33,7 @@ public class RobotRescueHandler : MonoBehaviour
             robot.PlaySoundEvent("event:/Interactions/Rescue").setParameterByNameWithLabel("rescueSuccess", "Success");
             Destroy(robot.gameObject);
             rescueText.text = "Robots Seccourus: " + _rescueAmount;
+            rescueText2.text = rescueText.text;
             ScoreManager.Instance.AddScore(scoreGainPerRobot);
         }
         _allRobots = new();

@@ -16,7 +16,7 @@ public class EndGameUi : MonoBehaviour
 
     private void Play()
     {
-        SoundControl.Instance.StopMusic();
-        UnityEngine.SceneManagement.SceneManager.LoadScene("SceneOfficielle");
+        //SoundControl.Instance.StopMusic();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenue");
     }
 }

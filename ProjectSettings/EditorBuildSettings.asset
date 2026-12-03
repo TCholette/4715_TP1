@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/TP2_LOG4715/Scenes/AD/MainMenueTest.unity
+    path: Assets/TP2_LOG4715/Scenes/Gyms/MainMenue.unity
     guid: 1f6e8776141e15544acbcdf7e1baa501
   - enabled: 1
     path: Assets/TP2_LOG4715/Scenes/Gyms/SceneOfficielle.unity
