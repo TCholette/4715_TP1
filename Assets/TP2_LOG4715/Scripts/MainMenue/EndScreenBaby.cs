@@ -11,6 +11,8 @@ public class EndScreenBaby : MonoBehaviour
     private static EndScreenBaby instance;
     [HideInInspector] public static EndScreenBaby Instance { get => instance; }
 
+    [SerializeField] private GameObject endGameUi;
+
     [SerializeField] private float tubeTargetSpeed = 60;
     [SerializeField] private float maxAcce = 20;
 
@@ -19,7 +21,6 @@ public class EndScreenBaby : MonoBehaviour
     private PlatformerCharacter2D pc2d;
 
     private SplineContainer mySpline;
-    private Vector3 endSplinePos;
     private Action sequence;
     void Awake()
     {
@@ -40,7 +41,6 @@ public class EndScreenBaby : MonoBehaviour
             Debug.LogError($"Could not found {typeof(SplineContainer)} in this gameobject: {this.gameObject.name}.");
             return;
         }
-        endSplinePos = mySpline.EvaluatePosition(1);
     }
     private void OnDestroy()
     {
@@ -232,12 +232,15 @@ public class EndScreenBaby : MonoBehaviour
             }
         }
         indexRb = 0;
+        dtAccumulation = 1;
+        endGameUi.SetActive(false);
         sequence = RobotSequence;
     }
     [SerializeField] float angularSpeedDeg = 10f;
     private int indexRb = 0;
     private float dtAccumulation = 1;
     [SerializeField] TweenSettings<float> t;
+    [SerializeField] ShakeSettings ui;
     private void RobotSequence()
     {
         float angulaAngle = angularSpeedDeg * Mathf.Deg2Rad * Time.deltaTime;
@@ -258,13 +261,16 @@ public class EndScreenBaby : MonoBehaviour
         {
             if (dtAccumulation > 2)
             {
-                //show score
+                endGameUi.SetActive(true);
+                Tween.PunchScale(endGameUi.transform, ui);
             }
-            dtAccumulation = float.MinValue;
+            if (endGameUi.activeSelf)
+                dtAccumulation = float.MinValue;
             return;
         }
         if (dtAccumulation >= 1)
         {
+            mesRobots[indexRb].SetActive(true);
             Tween.Custom<Transform>(mesRobots[indexRb].transform, t, this.CustumScale);
             dtAccumulation = 0;
             indexRb++;
