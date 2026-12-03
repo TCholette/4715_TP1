@@ -1,5 +1,6 @@
 using FMODUnity;
 using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -74,9 +75,11 @@ public class PlatformerCharacter2D : MonoBehaviour
             //    var main = ps.main;
             //    main.startSize = new ParticleSystem.MinMaxCurve(0.1f, maxSize);
             //}
-            Instantiate(groundVFX, spawnPos, Quaternion.Euler(0, -92, 0));
+            //Instantiate(groundVFX, spawnPos, Quaternion.Euler(0, -92, 0));
+
         }
     }
+
 
     private void OnCollisionStay2D(Collision2D collision)
     {
