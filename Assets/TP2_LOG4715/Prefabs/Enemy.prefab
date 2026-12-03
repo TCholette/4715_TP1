@@ -225,8 +225,8 @@ MonoBehaviour:
   NonRigidbodyVelocity: 0
   Params: []
   OverrideAttenuation: 0
-  OverrideMinDistance: 1.6
-  OverrideMaxDistance: 20
+  OverrideMinDistance: 3
+  OverrideMaxDistance: 25
 --- !u!331 &716031936028419478
 SpriteMask:
   m_ObjectHideFlags: 0

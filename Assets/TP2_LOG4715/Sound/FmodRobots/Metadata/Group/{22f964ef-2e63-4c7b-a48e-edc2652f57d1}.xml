@@ -24,7 +24,7 @@
 	<object class="MixerBusFader" id="{94450fd0-41a2-4953-a15d-427340cadfad}" />
 	<object class="MixerSend" id="{b1c6f88f-c121-4b45-bfe6-b17028f24f33}">
 		<property name="inputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="automators">
 			<destination>{810b7452-bf4b-4418-82ad-7bb4d73edb9f}</destination>

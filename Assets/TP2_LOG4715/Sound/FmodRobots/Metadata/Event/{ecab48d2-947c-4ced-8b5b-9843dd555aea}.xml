@@ -5,10 +5,10 @@
 			<value>FlyingBot</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{8bded405-524d-44f1-a7d1-f94a80c18a89}</destination>
+			<destination>{36802442-2e7b-4951-89b5-b5a48b8daba2}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{1c3cb220-19d1-4694-92b9-ef15b1488f1d}</destination>
@@ -60,8 +60,11 @@
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{a900af56-2e6a-41c4-bfa9-51e23119ab90}">
+		<property name="isPersistent">
+			<value>true</value>
+		</property>
 		<property name="maxVoices">
-			<value>5</value>
+			<value>18</value>
 		</property>
 		<property name="voiceStealing">
 			<value>4</value>
@@ -73,7 +76,10 @@
 			<value>500</value>
 		</property>
 		<property name="minimumDistance">
-			<value>1.60000002</value>
+			<value>3.4000001</value>
+		</property>
+		<property name="maximumDistance">
+			<value>25</value>
 		</property>
 	</object>
 	<object class="MarkerTrack" id="{baf427b0-7b97-423d-a750-9762a986d5da}" />
@@ -89,7 +95,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{b9299935-38d7-4544-be22-84bf05320e6d}">
 		<property name="volume">
-			<value>-8</value>
+			<value>-2</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{768ed1a6-5d5f-42f6-a617-7949d0983d0a}</destination>
@@ -115,10 +121,10 @@
 	<object class="MixerBusEffectChain" id="{768ed1a6-5d5f-42f6-a617-7949d0983d0a}">
 		<relationship name="effects">
 			<destination>{4776d2c7-4cb0-42dc-8ec5-b6d370c4a712}</destination>
-			<destination>{f20f010a-4ce5-444b-a30c-9a9e76655838}</destination>
 			<destination>{81e7f43c-ef62-4952-9048-83845907bd02}</destination>
 			<destination>{715710c6-9258-4537-a991-105da27a4aa7}</destination>
 			<destination>{e45701c3-631f-4386-b7e9-08dc5288aec4}</destination>
+			<destination>{f87cebcb-216d-40cb-8c06-11f939546b61}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{db404a20-9351-4a67-87ba-425b402f864f}" />
@@ -169,7 +175,6 @@
 			<value>-30</value>
 		</property>
 	</object>
-	<object class="SpatialiserEffect" id="{f20f010a-4ce5-444b-a30c-9a9e76655838}" />
 	<object class="MultibandEqEffect" id="{81e7f43c-ef62-4952-9048-83845907bd02}">
 		<property name="filterTypeA">
 			<value>14</value>
@@ -208,4 +213,5 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{e45701c3-631f-4386-b7e9-08dc5288aec4}" />
+	<object class="ObjectSpatialiserEffect" id="{f87cebcb-216d-40cb-8c06-11f939546b61}" />
 </objects>

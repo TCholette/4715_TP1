@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="EventFolder" id="{8bded405-524d-44f1-a7d1-f94a80c18a89}">
+	<object class="EventFolder" id="{36802442-2e7b-4951-89b5-b5a48b8daba2}">
 		<property name="name">
 			<value>Enemies</value>
 		</property>

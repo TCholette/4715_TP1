@@ -5,10 +5,10 @@
 			<value>Laser</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{8bded405-524d-44f1-a7d1-f94a80c18a89}</destination>
+			<destination>{ed454000-08ec-4d63-9771-41245eab8026}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{4e530531-db18-472e-9beb-408800f0cce7}</destination>
@@ -62,8 +62,11 @@
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{3c8893ab-a491-4c69-9309-7dbe3c456a9a}">
+		<property name="isPersistent">
+			<value>true</value>
+		</property>
 		<property name="maxVoices">
-			<value>3</value>
+			<value>2</value>
 		</property>
 		<property name="voiceStealing">
 			<value>4</value>
@@ -78,7 +81,7 @@
 			<value>3.79999995</value>
 		</property>
 		<property name="maximumDistance">
-			<value>24.5</value>
+			<value>25</value>
 		</property>
 	</object>
 	<object class="MarkerTrack" id="{66e91e7e-b880-4782-a79f-62d122c9e18d}" />
@@ -91,6 +94,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{06d3dcdf-c60e-42f9-be13-dbbc594bfb3a}">
+		<property name="volume">
+			<value>-4.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{7cbc9d9d-85e8-49ac-bda8-90f38a0efdec}</destination>
 		</relationship>
@@ -172,7 +178,7 @@
 		<relationship name="effects">
 			<destination>{0089c46e-e91c-4ae5-80d1-51a611a7128f}</destination>
 			<destination>{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}</destination>
-			<destination>{8738d108-eacb-4797-b300-4876ea704a85}</destination>
+			<destination>{d7564f34-15f6-4780-b5fd-1ced129fabef}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{c4d78c89-fb6b-4199-afca-7006023d1762}" />
@@ -242,17 +248,7 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{09ac1d0c-dbe2-4674-b7b4-7968ddd4f565}" />
-	<object class="SpatialiserEffect" id="{8738d108-eacb-4797-b300-4876ea704a85}">
-		<property name="distanceRolloffType">
-			<value>3</value>
-		</property>
-		<property name="extentMode">
-			<value>1</value>
-		</property>
-		<property name="userStereoSeparation">
-			<value>180</value>
-		</property>
-	</object>
+	<object class="ObjectSpatialiserEffect" id="{d7564f34-15f6-4780-b5fd-1ced129fabef}" />
 	<object class="AutomationPoint" id="{ae05c836-efdf-41e3-8f50-f9c30e94115d}">
 		<property name="position">
 			<value>0</value>
