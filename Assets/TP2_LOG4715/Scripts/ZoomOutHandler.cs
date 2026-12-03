@@ -21,7 +21,7 @@ public class ZoomOutHandler : MonoBehaviour
         currentInstance = Instance.StartCoroutine(ZoomOut(zoomOutTime, targetZoom));
     }
 
-private static IEnumerator ZoomOut(float zoomOutTime, float targetZoom)
+    private static IEnumerator ZoomOut(float zoomOutTime, float targetZoom)
     {
         Camera[] childs = Camera.main.GetComponentsInChildren<Camera>();
 

@@ -7,6 +7,7 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private int _lossConstantDivisor = 1;
     [SerializeField] private TextMeshProUGUI _textTime;
     [SerializeField] private TextMeshProUGUI _textScore;
+    [SerializeField] private TextMeshProUGUI _textScore2;
 
     public bool isStopped = false;
     [SerializeField] private bool _showTimer = false;
@@ -25,6 +26,7 @@ public class ScoreManager : MonoBehaviour
     public void AddScore(int score) {
         _currentScore += score;
         _textScore.text = "Score: " + _currentScore.ToString();
+        _textScore2.text = _textScore.text;
 
     }
 

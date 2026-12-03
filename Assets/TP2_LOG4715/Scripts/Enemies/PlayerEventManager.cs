@@ -9,6 +9,7 @@ public class PlayerEventManager : MonoBehaviour
 
     [SerializeField] private UiFader _fader;
     [SerializeField] private TextMeshProUGUI _deathCountText;
+    [SerializeField] private TextMeshProUGUI _deathCountText2;
     private int _deathCount;
 
     public static event Action OnPlayerDeath;
@@ -46,6 +47,7 @@ public class PlayerEventManager : MonoBehaviour
         if (isDying) return;
         _deathCount++;
         _deathCountText.text = "Morts: " + _deathCount;
+        _deathCountText2.text = _deathCountText.text;
         GetComponent<PlatformerCharacter2D>().RunDeathAnim();
         isDying = true;
         GetComponent<PlatformerCharacter2D>().enabled = false;
