@@ -1,5 +1,6 @@
 using FMODUnity;
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -40,6 +41,8 @@ public class PlatformerCharacter2D : MonoBehaviour
     private AbsGlider _gliderMechanic;
     public AbsGlider GliderMechanic { get { return _gliderMechanic; } }
 
+    [SerializeField] private GameObject groundVFX;
+
     private void Awake()
     {
         m_Rigidbody2D = GetComponent<Rigidbody2D>();
@@ -55,6 +58,23 @@ public class PlatformerCharacter2D : MonoBehaviour
             PlayLandingSound();
             StopFallingSound();
             m_Grounded = true;
+            Vector3 spawnPos = transform.position;
+            spawnPos.y -= 0.5f;
+            float velocityYabs = Mathf.Abs(Rigidbody.linearVelocityY);
+            //if (velocityYabs <= 0.5f)
+            //{
+            //    print("F u");
+            //    return;
+            //}
+            GameObject vfx = Instantiate(groundVFX, spawnPos, Quaternion.identity);
+            //ParticleSystem ps = vfx.GetComponent<ParticleSystem>();
+            //if (ps != null)
+            //{
+            //    float maxSize = Mathf.Lerp(0.2f, 0.5f, Mathf.InverseLerp(0.01f, 5f, velocityYabs));
+            //    var main = ps.main;
+            //    main.startSize = new ParticleSystem.MinMaxCurve(0.1f, maxSize);
+            //}
+            Instantiate(groundVFX, spawnPos, Quaternion.Euler(0, -92, 0));
         }
     }
 
