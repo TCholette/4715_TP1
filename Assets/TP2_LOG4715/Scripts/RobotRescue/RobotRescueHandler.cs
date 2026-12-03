@@ -7,6 +7,7 @@ public class RobotRescueHandler : MonoBehaviour
     [SerializeField] private int scoreGainPerRobot = 250;
     [SerializeField] private TextMeshProUGUI rescueText;
     private int _rescueAmount = 0;
+    public int RescueAmount { get => _rescueAmount; }
     private List<RobotRescue> _allRobots = new();
     public int PrepareRobot(RobotRescue robot)
     {
