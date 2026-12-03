@@ -566,6 +566,7 @@ MonoBehaviour:
   m_FacingRight: 1
   m_IsMoveDisabled: 0
   _noGlider: {fileID: 483065675546858440}
+  groundVFX: {fileID: 141433446842962269, guid: 9fe8f8b3288e45a44af36ff8aa04486e, type: 3}
 --- !u!61 &848561660286845479
 BoxCollider2D:
   m_ObjectHideFlags: 0

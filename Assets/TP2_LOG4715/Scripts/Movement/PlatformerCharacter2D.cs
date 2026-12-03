@@ -1,12 +1,13 @@
 using FMODUnity;
 using System;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 public class PlatformerCharacter2D : MonoBehaviour
 {
-
+    private bool _isEnabled = true;
     [SerializeField] private Animator sphereAnim;
     [SerializeField] private float m_MaxSpeed = 10f;
     public float MaxSpeed { get { return m_MaxSpeed; } }
@@ -74,9 +75,11 @@ public class PlatformerCharacter2D : MonoBehaviour
             //    var main = ps.main;
             //    main.startSize = new ParticleSystem.MinMaxCurve(0.1f, maxSize);
             //}
-            Instantiate(groundVFX, spawnPos, Quaternion.Euler(0, -92, 0));
+            //Instantiate(groundVFX, spawnPos, Quaternion.Euler(0, -92, 0));
+
         }
     }
+
 
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -132,12 +135,32 @@ public class PlatformerCharacter2D : MonoBehaviour
         get => m_Grounded;
     }
 
+
+    public void Disable()
+    {
+        _moveSound.Stop();
+        _isEnabled = false;
+    }
+
+    public void Enable()
+    {
+        _isEnabled = true;
+    }
+
     public void OnMove(InputAction.CallbackContext input)
     {
+        if (!_isEnabled)
+        {
+            return;
+        }
         m_MoveDirection = Math.Sign(input.ReadValue<Vector2>().x);
     }
     public void Move(float direction)
     {
+        if (!_isEnabled)
+        {
+            return;
+        }
         if (m_IsMoveDisabled)
         {
             _moveSound.Stop();
@@ -197,6 +220,10 @@ public class PlatformerCharacter2D : MonoBehaviour
     }
     private void Jump()
     {
+        if (!_isEnabled)
+        {
+            return;
+        }
         if (m_IsJumping)
         {
             if (m_Grounded)
@@ -210,6 +237,10 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext input)
     {
+        if (!_isEnabled)
+        {
+            return;
+        }
         if (input.performed)
         {
             m_IsJumping = true;
@@ -294,7 +325,10 @@ public class PlatformerCharacter2D : MonoBehaviour
 
     private void OpenGlider()
     {
-        
+        if (!_isEnabled)
+        {
+            return;
+        }
         if (!_hasGlider)
         {
             return;

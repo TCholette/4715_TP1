@@ -29,10 +29,18 @@ public class SoundControl : MonoBehaviour
     public void SetGameplayVolume(float volume) {
         SetVolume("bus:/Gameplay", volume);
     }
-    private void SetVolume(string bus, float volume)
+    public void SetVolume(string bus, float volume)
     {
         Bus foundBus = RuntimeManager.GetBus(bus);
         foundBus.setVolume(volume);
+    }
+
+    public float GetVolume(string bus)
+    {
+        Bus foundBus = RuntimeManager.GetBus(bus);
+        float volume = 0f;
+        foundBus.getVolume(out volume);
+        return volume;
     }
 
     public void SetLowPass(int lowPass)
