@@ -52,7 +52,7 @@ MonoBehaviour:
   m_Intensity: 0.8
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 1
-  m_ApplyToSortingLayers: 0000000021745cab33228bbf373530d9db62de689323b3a4058d81e78d33c27d
+  m_ApplyToSortingLayers: 33228bbf
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Intensity: 0.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 1
-  m_ApplyToSortingLayers: 0000000021745cab33228bbf373530d9db62de689323b3a4058d81e78d33c27d
+  m_ApplyToSortingLayers: 33228bbf
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -364,6 +364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caaedcb5b7efdc94cb070e6d704de5b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZoneDarkness
+  duration: 0
   alpha: 0
 --- !u!331 &4933243915678247837
 SpriteMask:
