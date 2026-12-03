@@ -11,10 +11,12 @@ public class SoundControl : MonoBehaviour
     private void Awake() {
         if (Instance == null) {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
         }
         SetMusicVolume(0.5f);
         SetGameplayVolume(0.5f);
         SetEnvironmentVolume(0.5f);
+        _sound.Play();
     }
 
 
@@ -39,6 +41,11 @@ public class SoundControl : MonoBehaviour
     }
 
     public void StartMusic() {
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel("stage", "Start");
         _sound.Play();
+    }
+
+    public void StopMusic() {
+        _sound.Stop();
     }
 }

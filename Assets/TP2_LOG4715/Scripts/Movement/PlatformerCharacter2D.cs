@@ -3,6 +3,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 public class PlatformerCharacter2D : MonoBehaviour
 {
 
@@ -15,6 +16,9 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] public float m_Deceleration;
     [SerializeField] public float m_AirDeceleration;
     [SerializeField] public float m_Acceleration;
+
+
+    [SerializeField] public Light2D m_Light;
 
     [SerializeField] private StudioEventEmitter _moveSound;
     private StudioEventEmitter _fallingSound;

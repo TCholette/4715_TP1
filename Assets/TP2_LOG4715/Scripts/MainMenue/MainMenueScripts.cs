@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,14 @@ public class MainMenueScripts : MonoBehaviour
 
     private void Awake()
     {
-        play.onClick.AddListener(() => UnityEngine.SceneManagement.SceneManager.LoadScene("SceneOfficielle"));
+        RuntimeManager.StudioSystem.setParameterByNameWithLabel("stage", "TitleScreen");
+        play.onClick.AddListener(() => Play());
         quit.onClick.AddListener(() => Application.Quit());
     }
+
+    private void Play() {
+        SoundControl.Instance.StopMusic();
+        UnityEngine.SceneManagement.SceneManager.LoadScene("SceneOfficielle");
+    }
+
 }

@@ -56,6 +56,12 @@ TagManager:
   - name: Player
     uniqueID: 1759404763
     locked: 0
+  - name: Neon
+    uniqueID: 2763203475
+    locked: 0
+  - name: Lava
+    uniqueID: 3884027141
+    locked: 0
   - name: Frontground
     uniqueID: 2109879181
     locked: 0

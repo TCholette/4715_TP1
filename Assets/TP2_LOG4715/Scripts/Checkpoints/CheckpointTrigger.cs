@@ -18,11 +18,16 @@ public class CheckpointTrigger : MonoBehaviour
     [SerializeField] public int index;
     [SerializeField] private StudioEventEmitter _sound;
 
+    [SerializeField] private GameObject _greenLight;
+    [SerializeField] private GameObject _redLight;
+
     public void Deactivate()
     {
         if (sprite != null)
         {
             sprite.sprite = deactivated;
+            _greenLight.SetActive(false);
+            _redLight.SetActive(true);
         }
     }
     private void Awake()
@@ -33,6 +38,8 @@ public class CheckpointTrigger : MonoBehaviour
             if (sprite != null)
             {
                 sprite.sprite = activated;
+                _greenLight.SetActive(true);
+                _redLight.SetActive(false);
             }
         }
     }
@@ -44,6 +51,8 @@ public class CheckpointTrigger : MonoBehaviour
             {   if (CheckPointManager.currentActiveCheckPoint != this) {
                     _sound.Play();
                     sprite.sprite = activated;
+                    _greenLight.SetActive(true);
+                    _redLight.SetActive(false);
                     CheckPointManager.currentActiveCheckPoint.Deactivate();
 
                     CheckPointManager.currentActiveCheckPoint = this;

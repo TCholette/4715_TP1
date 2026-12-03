@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerEventManager : MonoBehaviour
 {
@@ -23,6 +25,27 @@ public class PlayerEventManager : MonoBehaviour
 
     bool isDying = false;
 
+
+    public void DeactivatePlayer()
+    {
+        GetComponent<PlayerInput>().enabled = false;
+        GetComponent<PlatformerCharacter2D>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
+        StartCoroutine(Test());
+    }
+
+    public void ReactivatePlayer()
+    {
+        GetComponent<PlatformerCharacter2D>().enabled = true;
+        GetComponent<Rigidbody2D>().simulated = true;
+    }
+
+    private IEnumerator Test()
+    {
+        yield return null;
+        GetComponent<PlayerInput>().enabled = true;
+    }
+
     public void Die()
     {
         if (isDying) return;
@@ -33,16 +56,20 @@ public class PlayerEventManager : MonoBehaviour
         GetComponent<PlatformerCharacter2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         GetComponent<Rigidbody2D>().simulated = false;
-        UiFader.Instance.SetBaseAlpha(1, false, after: () => {
-            gameObject.transform.position = CheckPointManager.currentActiveCheckPoint.startZone.position;
-            isDying = false;
-            GetComponent<Rigidbody2D>().simulated = true;
-            GetComponent<PlatformerCharacter2D>().RunRespawnAnim();
-            UiFader.Instance.SetBaseAlpha(0, false, after: () =>
-            {
-                GetComponent<PlatformerCharacter2D>().enabled = true;
-            }); 
-        });
+        StartCoroutine(SetDeathBlackscreen());
+    }
+
+    private IEnumerator SetDeathBlackscreen()
+    {
+        UiFader.Instance.FadeDarkscreen(1f, 1f);
+        yield return new WaitForSeconds(1f);
+        gameObject.transform.position = CheckPointManager.currentActiveCheckPoint.startZone.position;
+        isDying = false;
+        GetComponent<Rigidbody2D>().simulated = true;
+        GetComponent<PlatformerCharacter2D>().RunRespawnAnim();
+        UiFader.Instance.FadeDarkscreen(1f, 0f);
+        yield return new WaitForSeconds(1f);
+        GetComponent<PlatformerCharacter2D>().enabled = true;
     }
 
     public void RunDeath()
