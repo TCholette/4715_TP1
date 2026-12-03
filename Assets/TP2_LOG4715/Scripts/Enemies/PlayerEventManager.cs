@@ -27,6 +27,7 @@ public class PlayerEventManager : MonoBehaviour
 
     public void DeactivatePlayer()
     {
+        if (ScoreManager.Instance == null) return;
         ScoreManager.Instance.isStopped = true;
         GetComponent<PlatformerCharacter2D>().Disable();
         GetComponent<Rigidbody2D>().simulated = false;
@@ -34,6 +35,7 @@ public class PlayerEventManager : MonoBehaviour
 
     public void ReactivatePlayer()
     {
+        if (ScoreManager.Instance == null) return;
         ScoreManager.Instance.isStopped = false;
         GetComponent<PlatformerCharacter2D>().Enable();
         GetComponent<Rigidbody2D>().simulated = true;
