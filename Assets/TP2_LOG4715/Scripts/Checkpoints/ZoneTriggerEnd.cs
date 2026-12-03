@@ -13,6 +13,7 @@ public class ZoneTriggerEnd : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
     public GameObject da;
     public bool presse = false;
     private void Update()
@@ -21,10 +22,11 @@ public class ZoneTriggerEnd : MonoBehaviour
         {
             presse = true;
             da.transform.position = this.gameObject.transform.position;
-            if (da.CompareTag("Player"))
-            {
-                EndTrigger?.Invoke(da);
-            }
+            //if (da.CompareTag("Player"))
+            //{
+            //    EndTrigger?.Invoke(da);
+            //}
         }
     }
+#endif
 }

@@ -1,8 +1,6 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Splines;
 using PrimeTween;
 
@@ -88,14 +86,6 @@ public class EndScreenBaby : MonoBehaviour
         if (sequence != null)
         {
             sequence?.Invoke();
-        }
-        if (Keyboard.current.lKey.wasPressedThisFrame)
-        {
-            if (sequence != null)
-            {
-                sequence = null;
-            }
-            SetupRobotSequence();
         }
     }
 
