@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{f67c7904-6530-47e7-895b-bc7fa8bfc26c}">
+		<property name="assetPath">
+			<value>Lava Extrusion3 [2026-12-03 101321].wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>96</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.97563541666666664</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{29012d7e-a58d-46ed-8961-b1701f73c4b6}</destination>
+		</relationship>
+	</object>
+</objects>
