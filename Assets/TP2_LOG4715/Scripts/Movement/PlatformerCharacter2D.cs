@@ -16,6 +16,7 @@ public class PlatformerCharacter2D : MonoBehaviour
     [SerializeField] public float m_Deceleration;
     [SerializeField] public float m_AirDeceleration;
     [SerializeField] public float m_Acceleration;
+    [SerializeField] private float _arbitrarySpeedCutoffX = 0.2f; 
 
 
     [SerializeField] public Light2D m_Light;
@@ -191,7 +192,7 @@ public class PlatformerCharacter2D : MonoBehaviour
             _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
 
-            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.1f)
+            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < _arbitrarySpeedCutoffX)
             {
                 m_Rigidbody2D.linearVelocityX = 0f;
             }
@@ -206,7 +207,7 @@ public class PlatformerCharacter2D : MonoBehaviour
             _moveSound.Stop();
             sphereAnim.SetBool("isWalking", false);
 
-            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < 0.1f)
+            if (Mathf.Abs(m_Rigidbody2D.linearVelocityX) < _arbitrarySpeedCutoffX)
             {
                 m_Rigidbody2D.linearVelocityX = 0f;
             }
