@@ -110,6 +110,7 @@ public class EndScreenBaby : MonoBehaviour
     float tubeVy;
     private void TubeSequence()
     {
+        ZoomOutHandler.StartZoom(0, 125);
         var idealAcc = (tubeTargetSpeed - tubeVy) / Time.deltaTime;
         if (Mathf.Abs(idealAcc) > maxAcce)
         {
