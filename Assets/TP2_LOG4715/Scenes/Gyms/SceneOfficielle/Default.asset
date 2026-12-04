@@ -55,10 +55,10 @@ MonoBehaviour:
     m_Value: {x: -0.07, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.22
+    m_Value: 0.269
   smoothness:
     m_OverrideState: 1
-    m_Value: 0.694
+    m_Value: 0.578
   rounded:
     m_OverrideState: 1
     m_Value: 1
@@ -152,7 +152,7 @@ MonoBehaviour:
     m_Value: {r: 0.5999999, g: 0.5999999, b: 0.5999999, a: 1}
   balance:
     m_OverrideState: 1
-    m_Value: 90
+    m_Value: 80
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
