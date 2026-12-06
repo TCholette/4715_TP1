@@ -37,11 +37,11 @@ public class GliderHands : AbsGlider
             canWallGrab = true;
         }
         if (_isWallGrabbing) {
-            _character.Rigidbody.linearVelocityX += _wallDirection * 0.25f;
+            _character.Rigidbody.linearVelocityX += _wallDirection;
             _character.Rigidbody.AddForceY(GRAB_GRAVITY_COMPENSATION * _character.Rigidbody.gravityScale);
         }
         else {
-            _character.Rigidbody.linearVelocityX -= _wallDirection * 0.25f;
+            _character.Rigidbody.linearVelocityX -= _wallDirection * 0.5f;
         }
 
         TryGlide();

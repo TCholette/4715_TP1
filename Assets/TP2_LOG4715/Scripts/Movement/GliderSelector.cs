@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +15,8 @@ public class GliderSelector : MonoBehaviour
 
     [SerializeField] private int _selectedIndex = 0;
     [SerializeField] private GameObject _selector;
+
+    private Coroutine _timeSlowRoutine;
 
     private Dictionary<int, (Sprite sprite, int prev, int next)> availableGliders = new();
 
@@ -89,10 +92,18 @@ public class GliderSelector : MonoBehaviour
         if (input.performed)
         {
             _selector.SetActive(true);
+            if (_timeSlowRoutine == null) {
+                _timeSlowRoutine = StartCoroutine(TimeSlowRoutine());
+            }
         }
         else if (input.canceled)
         {
             _selector.SetActive(false);
+            if (_timeSlowRoutine != null) {
+                StopCoroutine(_timeSlowRoutine);
+                _timeSlowRoutine = null;
+            }
+            Time.timeScale = 1;
         }
     }
 
@@ -117,5 +128,11 @@ public class GliderSelector : MonoBehaviour
     public AbsGlider GetCurrentGlider()
     {
         return _gliderObjects[_selectedIndex].GetComponent<AbsGlider>();
+    }
+
+    private IEnumerator TimeSlowRoutine() {
+        Time.timeScale = 0.15f;
+        yield return new WaitForSeconds(2 * 0.15f);
+        Time.timeScale = 1;
     }
 }

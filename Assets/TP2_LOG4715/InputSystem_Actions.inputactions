@@ -516,7 +516,7 @@
                     "name": "",
                     "id": "ff1e6a54-7f2e-48b7-8ec6-1983f5201c29",
                     "path": "<Mouse>/rightButton",
-                    "interactions": "Hold",
+                    "interactions": "Hold(duration=0.25)",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "GlideSwitchMenu",

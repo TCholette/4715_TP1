@@ -68,7 +68,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{65be1164-b83c-41ab-96fe-02839b082f74}">
 		<property name="volume">
-			<value>3.5</value>
+			<value>10</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{415070c3-9c2a-487e-9cc7-290df57b4182}</destination>
@@ -132,6 +132,7 @@
 	<object class="MixerBusEffectChain" id="{415070c3-9c2a-487e-9cc7-290df57b4182}">
 		<relationship name="effects">
 			<destination>{3d958393-ebf0-4b16-b241-9546519d4ad0}</destination>
+			<destination>{d075da08-1678-48e1-87f9-5c9d021668d9}</destination>
 			<destination>{21250e75-a2df-4c83-a946-2f3dc4f7b2de}</destination>
 		</relationship>
 	</object>
@@ -179,6 +180,11 @@
 		</property>
 		<property name="gain05">
 			<value>-6.5</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{d075da08-1678-48e1-87f9-5c9d021668d9}">
+		<property name="gain">
+			<value>1</value>
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{21250e75-a2df-4c83-a946-2f3dc4f7b2de}" />

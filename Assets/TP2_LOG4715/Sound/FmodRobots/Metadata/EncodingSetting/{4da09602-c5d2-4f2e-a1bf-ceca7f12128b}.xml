@@ -7,6 +7,9 @@
 		<property name="quality">
 			<value>37</value>
 		</property>
+		<property name="sampleRateMode">
+			<value>1</value>
+		</property>
 		<relationship name="platform">
 			<destination>{97478b6d-5e20-44c0-afab-6f05b2bec1d9}</destination>
 		</relationship>

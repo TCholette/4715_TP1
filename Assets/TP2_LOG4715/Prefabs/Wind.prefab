@@ -79,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2109879181
-  m_SortingLayer: 5
+  m_SortingLayer: 7
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4578591244471777430, guid: fb303ddbe9c0d2243b8517eb827854cb, type: 3}
@@ -173,7 +173,7 @@ MonoBehaviour:
   EventStopTrigger: 0
   AllowFadeout: 1
   TriggerOnce: 0
-  Preload: 0
+  Preload: 1
   NonRigidbodyVelocity: 0
   Params: []
   OverrideAttenuation: 0
@@ -191,7 +191,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7831e38592bb2064aa123789c6bbe45e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundFollower
-  objectToFollow: {fileID: 2827239048906252384, guid: 2ab458bca7e837d46b0345d173e9c0ee, type: 3}
   tileCollider: {fileID: 0}
   otherCollider: {fileID: 3623870817567040859}
 --- !u!50 &1116889907418552685
