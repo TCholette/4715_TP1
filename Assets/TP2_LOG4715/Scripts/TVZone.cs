@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TVZone : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class TVZone : MonoBehaviour
     [SerializeField] private List<string> exitTexts;
     [SerializeField] private Transform tpPosition;
     [SerializeField] private bool canTp = false;
+    bool wantsToTp = false;
 
     private void Awake()
     {
@@ -44,11 +46,23 @@ public class TVZone : MonoBehaviour
     {
         if (canTp)
         {
-            if (collision.gameObject.CompareTag("Player") && Input.GetKey(KeyCode.W))
+            if (collision.gameObject.CompareTag("Player") && wantsToTp)
             {
                 SoundControl.Instance.StartMusic();
                 collision.gameObject.transform.position = tpPosition.position;
             }
         }
     }
+
+    public void OnInteract(InputAction.CallbackContext input) {
+        if (input.performed) {
+            wantsToTp = true;
+            Debug.Log("wants to tp");
+        }
+        else if(input.canceled) {
+            wantsToTp = false;
+            Debug.Log("dont wants to tp");
+        }
+    }
+
 }

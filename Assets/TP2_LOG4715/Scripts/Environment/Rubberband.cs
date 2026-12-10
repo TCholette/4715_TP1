@@ -16,6 +16,8 @@ public class Rubberband : MonoBehaviour
     [SerializeField] PlatformerCharacter2D _character;
     private StudioEventEmitter _rubberSound;
 
+    private InputAction _aim;
+
     private bool _isJumping = false;
 
     private Coroutine stretchRoutine;
@@ -24,6 +26,7 @@ public class Rubberband : MonoBehaviour
 
     private void Awake() {
         _rubberSound = _character.CreateSoundEvent("event:/Interactions/RepulsorCharge");
+        _aim = InputSystem.actions.FindAction("Look");
     }
 
     public void OnTriggerEnter2D(Collider2D col)
@@ -96,16 +99,25 @@ public class Rubberband : MonoBehaviour
                 var durationRatio = (float)input.duration / maxTimeSec;
                 var forceMod = Mathf.Clamp(durationRatio, minJumpMod, 1);
                 var rigid = GetComponent<Rigidbody2D>();
+                Vector3 sendDirection;
+                if (_aim.activeControl.device is Mouse) {
+                    sendDirection = GetDirectionFromMousePosition(_aim.ReadValue<Vector2>());
+                } else {
+                    sendDirection = _aim.ReadValue<Vector2>();
+                }
 
-                Vector3 mousePos = Input.mousePosition;
-                mousePos.z = 10f;
-                Vector3 sendDirection = Camera.main.ScreenToWorldPoint(mousePos) - transform.position;
-                rigid.AddForce(forceMod * rubberbandForce * new Vector3(sendDirection.normalized.x * horizontalExtraForce, sendDirection.normalized.y), ForceMode2D.Impulse);
+                    rigid.AddForce(forceMod * rubberbandForce * new Vector3(sendDirection.normalized.x * horizontalExtraForce, sendDirection.normalized.y), ForceMode2D.Impulse);
                 jumped = true;
                 _rubberSound.Stop();
                 _character.PlaySoundEvent("event:/Interactions/RepulsorEject");
             }
         }
+    }
+
+    private Vector3 GetDirectionFromMousePosition(Vector2 mousePosition) {
+        Vector3 mousePos = mousePosition;
+        mousePos.z = 10f;
+        return Camera.main.ScreenToWorldPoint(mousePos) - transform.position;
     }
 
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -94,6 +95,8 @@ public class GliderSelector : MonoBehaviour
             _selector.SetActive(true);
             if (_timeSlowRoutine == null) {
                 _timeSlowRoutine = StartCoroutine(TimeSlowRoutine());
+                InputSystem.actions.FindActionMap("Player").Disable();
+                EventSystem.current.SetSelectedGameObject(_gliderSelectors[_selectedIndex].gameObject);
             }
         }
         else if (input.canceled)
@@ -102,6 +105,7 @@ public class GliderSelector : MonoBehaviour
             if (_timeSlowRoutine != null) {
                 StopCoroutine(_timeSlowRoutine);
                 _timeSlowRoutine = null;
+                InputSystem.actions.FindActionMap("Player").Enable();
             }
             Time.timeScale = 1;
         }
